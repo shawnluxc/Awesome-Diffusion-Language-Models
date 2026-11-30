@@ -4,7 +4,7 @@
 
 The noisy state is a token ID, a mask or another categorical value.
 
-[Foundations and objectives (13)](#topic-foundations) · [Model families and pretraining (36)](#topic-models) · [Alignment, distillation and reasoning (28)](#topic-training) · [Sampling and serving (83)](#topic-inference) · [Evaluation and analysis (5)](#topic-evaluation) · [Applications (10)](#topic-applications)
+[Foundations and objectives (13)](#topic-foundations) · [Model families and pretraining (36)](#topic-models) · [Alignment, distillation and reasoning (28)](#topic-training) · [Sampling and serving (85)](#topic-inference) · [Evaluation and analysis (5)](#topic-evaluation) · [Applications (10)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -203,7 +203,7 @@ The noisy state is a token ID, a mask or another categorical value.
 
 ## Sampling and serving
 
-[Choosing which tokens to reveal (21)](#sampling-order) · [Caching, sparse attention and serving (19)](#sampling-cache) · [Remasking and revision (11)](#sampling-edit) · [Block size, output length and stopping (12)](#sampling-length) · [Speculative decoding and trajectory search (15)](#sampling-search) · [Distillation and fewer sampling steps (5)](#sampling-fewstep)
+[Choosing which tokens to reveal (21)](#sampling-order) · [Caching, sparse attention and serving (20)](#sampling-cache) · [Remasking and revision (11)](#sampling-edit) · [Block size, output length and stopping (12)](#sampling-length) · [Speculative decoding and trajectory search (15)](#sampling-search) · [Distillation and fewer sampling steps (5)](#sampling-fewstep) · [Other sampling methods (1)](#sampling-other)
 
 <a id="sampling-order"></a>
 
@@ -275,6 +275,7 @@ The noisy state is a token ID, a mask or another categorical value.
 | [Singular Proxies for Adaptive Caching in Diffusion Language Models](https://arxiv.org/abs/2602.02544) | [ICML 2026](https://proceedings.mlr.press/v306/sun26ao.html) | [Code](https://github.com/wenhao728/spa-cache) |
 | [Focus-dLLM: Accelerating Long-Context Diffusion LLM Inference via Confidence-Guided Context Focusing](https://arxiv.org/abs/2602.02159) | [ACL 2026](https://aclanthology.org/2026.acl-long.556/) | [Code](https://github.com/Longxmas/Focus-dLLM) |
 | [FOCUS: DLLMs Know How to Tame Their Compute Bound](https://arxiv.org/abs/2601.23278) | [ICML 2026](https://proceedings.mlr.press/v306/liang26v.html) | [Code](https://github.com/sands-lab/FOCUS) |
+| [Structured sparse attention for accelerating long-context diffusion language models](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1993541/full) | Frontiers in Artificial Intelligence 2026 | — |
 | [Taming the Memory Footprint Crisis: System Design for Production Diffusion LLM Serving](https://arxiv.org/abs/2512.17077) | arXiv 2025 | [Code](https://github.com/chosen-ox/dLLM-Serve) |
 | [Orchestrating Dual-Boundaries: An Arithmetic Intensity Inspired Acceleration Framework for Diffusion Language Models](https://arxiv.org/abs/2511.21759) | arXiv 2025 | [Code](https://github.com/PKU-SEC-Lab/ODB-dLLM) |
 | [Attention Is All You Need for KV Cache in Diffusion LLMs](https://arxiv.org/abs/2510.14973) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3afaa2102fb8ea44cbadc13e45bba718-Abstract-Conference.html) | [Code](https://github.com/VILA-Lab/Elastic-Cache) |
@@ -298,6 +299,7 @@ The noisy state is a token ID, a mask or another categorical value.
 - **SPA-Cache** — Uses a low-dimensional singular subspace to find tokens whose KV states most need refreshing.
 - **Focus-dLLM** — Predicts decodable regions from previous confidence scores and prunes attention while preserving attention sinks.
 - **FOCUS** — Uses attention-derived importance to focus computation on decodable positions in large-batch inference.
+- **Structured Sparse Attention** — Selects and reuses geometric sparse attention patterns for long-context inference in UltraLLaDA and Dream without retraining.
 - **dLLM-Serve** — Coordinates activation memory, request scheduling and sparse attention for serving diffusion LLMs.
 - **ODB** — Coordinates separate boundaries for prefill and decoding to reduce unnecessary diffusion computation.
 - **Elastic-Cache** — Adapts the cache-refresh schedule by layer as token representations change over denoising steps.
@@ -446,6 +448,21 @@ The noisy state is a token ID, a mask or another categorical value.
 - **Learn2PD** — Trains a lightweight filter to predict which current token predictions will survive to the final output.
 - **LSD** — Trains a few-step sampler by matching score trajectories from a many-step discrete diffusion teacher.
 - **Jump Your Steps** — Optimizes the sampling schedule to reduce the error introduced by simultaneous discrete updates.
+
+</details>
+
+<a id="sampling-other"></a>
+
+### Other sampling methods
+
+| Paper | Venue | Resources |
+| :--- | :--- | :--- |
+| [On the Importance of Hidden-State Refinement in Masked Diffusion Language Models](https://arxiv.org/abs/2611.32416) | arXiv 2026 | — |
+
+<details>
+<summary>Reading notes</summary>
+
+- **CSRR** — Carries detached final-layer features from one denoising step into the next while retaining discrete masked-token updates.
 
 </details>
 

@@ -3,6 +3,35 @@
   "repository": "https://github.com/shawnluxc/Awesome-Diffusion-Language-Models",
   "papers": [
     {
+      "name": "CSRR",
+      "title": "On the Importance of Hidden-State Refinement in Masked Diffusion Language Models",
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_url": "",
+      "paper": "https://arxiv.org/abs/2611.32416",
+      "code": "",
+      "weights": "",
+      "en": "Carries detached final-layer features from one denoising step into the next while retaining discrete masked-token updates.",
+      "zh": "在相邻去噪步之间传递停止梯度的末层特征，同时保留离散的掩码词元更新。",
+      "track": "discrete",
+      "topic": "inference"
+    },
+    {
+      "name": "Structured Sparse Attention",
+      "title": "Structured sparse attention for accelerating long-context diffusion language models",
+      "year": 2026,
+      "venue": "Frontiers in Artificial Intelligence 2026",
+      "venue_url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1993541/full",
+      "paper": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1993541/full",
+      "code": "",
+      "weights": "",
+      "en": "Selects and reuses geometric sparse attention patterns for long-context inference in UltraLLaDA and Dream without retraining.",
+      "zh": "选择并复用几何稀疏注意力模式，在不重新训练的情况下加速 UltraLLaDA 和 Dream 的长上下文推理。",
+      "track": "discrete",
+      "topic": "inference",
+      "focus": "cache"
+    },
+    {
       "name": "SCCE",
       "title": "Rethinking Diffusion Decoding via Structural Commitment",
       "year": 2026,

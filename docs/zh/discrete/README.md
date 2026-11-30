@@ -4,7 +4,7 @@
 
 加噪后的状态是词元编号、掩码或其他离散取值。
 
-[基础理论与目标函数 (13)](#topic-foundations) · [模型家族与预训练 (36)](#topic-models) · [对齐、蒸馏与推理训练 (28)](#topic-training) · [采样与推理系统 (83)](#topic-inference) · [评测与分析 (5)](#topic-evaluation) · [应用 (10)](#topic-applications)
+[基础理论与目标函数 (13)](#topic-foundations) · [模型家族与预训练 (36)](#topic-models) · [对齐、蒸馏与推理训练 (28)](#topic-training) · [采样与推理系统 (85)](#topic-inference) · [评测与分析 (5)](#topic-evaluation) · [应用 (10)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -203,7 +203,7 @@
 
 ## 采样与推理系统
 
-[并行揭示与词元顺序 (21)](#sampling-order) · [缓存、稀疏注意力与部署 (19)](#sampling-cache) · [重新掩码与纠错 (11)](#sampling-edit) · [块大小、输出长度与停止条件 (12)](#sampling-length) · [推测解码与轨迹搜索 (15)](#sampling-search) · [蒸馏与少步采样 (5)](#sampling-fewstep)
+[并行揭示与词元顺序 (21)](#sampling-order) · [缓存、稀疏注意力与部署 (20)](#sampling-cache) · [重新掩码与纠错 (11)](#sampling-edit) · [块大小、输出长度与停止条件 (12)](#sampling-length) · [推测解码与轨迹搜索 (15)](#sampling-search) · [蒸馏与少步采样 (5)](#sampling-fewstep) · [其他采样方法 (1)](#sampling-other)
 
 <a id="sampling-order"></a>
 
@@ -275,6 +275,7 @@
 | [Singular Proxies for Adaptive Caching in Diffusion Language Models](https://arxiv.org/abs/2602.02544) | [ICML 2026](https://proceedings.mlr.press/v306/sun26ao.html) | [代码](https://github.com/wenhao728/spa-cache) |
 | [Focus-dLLM: Accelerating Long-Context Diffusion LLM Inference via Confidence-Guided Context Focusing](https://arxiv.org/abs/2602.02159) | [ACL 2026](https://aclanthology.org/2026.acl-long.556/) | [代码](https://github.com/Longxmas/Focus-dLLM) |
 | [FOCUS: DLLMs Know How to Tame Their Compute Bound](https://arxiv.org/abs/2601.23278) | [ICML 2026](https://proceedings.mlr.press/v306/liang26v.html) | [代码](https://github.com/sands-lab/FOCUS) |
+| [Structured sparse attention for accelerating long-context diffusion language models](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1993541/full) | Frontiers in Artificial Intelligence 2026 | — |
 | [Taming the Memory Footprint Crisis: System Design for Production Diffusion LLM Serving](https://arxiv.org/abs/2512.17077) | arXiv 2025 | [代码](https://github.com/chosen-ox/dLLM-Serve) |
 | [Orchestrating Dual-Boundaries: An Arithmetic Intensity Inspired Acceleration Framework for Diffusion Language Models](https://arxiv.org/abs/2511.21759) | arXiv 2025 | [代码](https://github.com/PKU-SEC-Lab/ODB-dLLM) |
 | [Attention Is All You Need for KV Cache in Diffusion LLMs](https://arxiv.org/abs/2510.14973) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3afaa2102fb8ea44cbadc13e45bba718-Abstract-Conference.html) | [代码](https://github.com/VILA-Lab/Elastic-Cache) |
@@ -298,6 +299,7 @@
 - **SPA-Cache** — 在低维奇异子空间中找出 KV 状态最需要刷新的词元。
 - **Focus-dLLM** — 依据此前的置信度预测可解码区域，剪除冗余注意力并保留注意力汇聚位置。
 - **FOCUS** — 根据注意力估计位置重要性，在大批量推理中把计算集中在当前可解码的位置。
+- **Structured Sparse Attention** — 选择并复用几何稀疏注意力模式，在不重新训练的情况下加速 UltraLLaDA 和 Dream 的长上下文推理。
 - **dLLM-Serve** — 协调激活内存、请求调度与稀疏注意力，以支持扩散大模型在线服务。
 - **ODB** — 协调预填充与解码阶段的边界，减少扩散推理中的冗余计算。
 - **Elastic-Cache** — 根据各层词元表示在去噪中的变化，自适应安排缓存刷新。
@@ -446,6 +448,21 @@
 - **Learn2PD** — 训练轻量过滤器，预测当前位置的词元能否保持到最终输出。
 - **LSD** — 对齐多步离散扩散教师的分数轨迹，训练少步采样器。
 - **Jump Your Steps** — 优化采样日程，减少并行更新多个离散变量带来的误差。
+
+</details>
+
+<a id="sampling-other"></a>
+
+### 其他采样方法
+
+| 论文 | 发表渠道 | 资源 |
+| :--- | :--- | :--- |
+| [On the Importance of Hidden-State Refinement in Masked Diffusion Language Models](https://arxiv.org/abs/2611.32416) | arXiv 2026 | — |
+
+<details>
+<summary>逐篇导读</summary>
+
+- **CSRR** — 在相邻去噪步之间传递停止梯度的末层特征，同时保留离散的掩码词元更新。
 
 </details>
 
