@@ -3269,6 +3269,21 @@
       "zh": "让策略在实际生成时逐步揭示词元的状态上训练。"
     },
     {
+      "name": "UNCODE",
+      "title": "Empirical Analysis of Decoding Biases in Masked Diffusion Models",
+      "year": 2025,
+      "venue": "ACL 2026",
+      "venue_url": "https://aclanthology.org/2026.acl-long.311/",
+      "paper": "https://arxiv.org/abs/2508.13021",
+      "code": "https://github.com/NEUIR/Uncode",
+      "weights": "",
+      "en": "Identifies boundary and trivial-token biases in uncertainty-based masked diffusion decoding and calibrates unmasking order without retraining via positional-trajectory and content-informativeness priors.",
+      "zh": "指出掩码扩散模型基于不确定性解码中的边界偏置与平凡词元偏置，通过免训练的位置轨迹与内容信息量先验校准揭掩顺序。",
+      "track": "discrete",
+      "topic": "inference",
+      "focus": "order"
+    },
+    {
       "name": "Sparse-dLLM",
       "title": "Sparse-dLLM: Accelerating Diffusion LLMs with Dynamic Cache Eviction",
       "year": 2025,

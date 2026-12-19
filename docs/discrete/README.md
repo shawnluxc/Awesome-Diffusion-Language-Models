@@ -4,7 +4,7 @@
 
 The noisy state is a token ID, a mask or another categorical value.
 
-[Foundations and objectives (15)](#topic-foundations) · [Model families and pretraining (37)](#topic-models) · [Alignment, distillation and reasoning (39)](#topic-training) · [Sampling and serving (101)](#topic-inference) · [Evaluation and analysis (12)](#topic-evaluation) · [Applications (12)](#topic-applications)
+[Foundations and objectives (15)](#topic-foundations) · [Model families and pretraining (37)](#topic-models) · [Alignment, distillation and reasoning (39)](#topic-training) · [Sampling and serving (102)](#topic-inference) · [Evaluation and analysis (12)](#topic-evaluation) · [Applications (12)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -231,7 +231,7 @@ The noisy state is a token ID, a mask or another categorical value.
 
 ## Sampling and serving
 
-[Choosing which tokens to reveal (28)](#sampling-order) · [Caching, sparse attention and serving (24)](#sampling-cache) · [Remasking and revision (11)](#sampling-edit) · [Block size, output length and stopping (13)](#sampling-length) · [Speculative decoding and trajectory search (17)](#sampling-search) · [Distillation and fewer sampling steps (5)](#sampling-fewstep) · [Other sampling methods (3)](#sampling-other)
+[Choosing which tokens to reveal (29)](#sampling-order) · [Caching, sparse attention and serving (24)](#sampling-cache) · [Remasking and revision (11)](#sampling-edit) · [Block size, output length and stopping (13)](#sampling-length) · [Speculative decoding and trajectory search (17)](#sampling-search) · [Distillation and fewer sampling steps (5)](#sampling-fewstep) · [Other sampling methods (3)](#sampling-other)
 
 <a id="sampling-order"></a>
 
@@ -264,6 +264,7 @@ The noisy state is a token ID, a mask or another categorical value.
 | [DiffuTester: Accelerating Unit Test Generation for Diffusion LLMs via Mining Structural Pattern](https://arxiv.org/abs/2509.24975) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1046/) | [Code](https://github.com/THU-Agent/DiffuTester) |
 | [Enabling Approximate Joint Sampling in Diffusion LMs](https://arxiv.org/abs/2509.22738) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149410) | — |
 | [Reward-Weighted Sampling: Enhancing Non-Autoregressive Characteristics in Masked Diffusion LLMs](https://arxiv.org/abs/2509.00707) | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1754/) | — |
+| [Empirical Analysis of Decoding Biases in Masked Diffusion Models](https://arxiv.org/abs/2508.13021) | [ACL 2026](https://aclanthology.org/2026.acl-long.311/) | [Code](https://github.com/NEUIR/Uncode) |
 | [Accelerating Diffusion Large Language Models with SlowFast Sampling: The Three Golden Principles](https://arxiv.org/abs/2506.10848) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/08487598819cba9feca884ef0d442950-Abstract-Conference.html) | [Code](https://github.com/LiangrunFlora/Slow-Fast-Sampling) |
 | [Accelerating Diffusion LLMs via Adaptive Parallel Decoding](https://arxiv.org/abs/2506.00413) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4c7d31b2da05a17f15101db5b37a1e24-Abstract-Conference.html) | [Code](https://github.com/danielmisrael/apd) |
 | [Accelerated Sampling from Masked Diffusion Models via Entropy Bounded Unmasking](https://arxiv.org/abs/2505.24857) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/510e22f4a2da5212a64f1591736e2eaf-Abstract-Conference.html) | — |
@@ -296,6 +297,7 @@ The noisy state is a token ID, a mask or another categorical value.
 - **DiffuTester** — Uses syntax-tree patterns shared by unit tests for the same method to decode matching tokens together.
 - **ADJUST** — Approximates joint token sampling to account for dependencies between positions revealed in parallel.
 - **RWS** — Uses an external reward model to guide token selection and steer the unmasking order.
+- **UNCODE** — Identifies boundary and trivial-token biases in uncertainty-based masked diffusion decoding and calibrates unmasking order without retraining via positional-trajectory and content-informativeness priors.
 - **SlowFast Sampling** — Switches between exploratory and fast decoding as token predictions stabilize across positions and steps.
 - **APD** — Dynamically adjusts the number of tokens sampled together in a diffusion language model.
 - **EB-Sampler** — Chooses how many tokens to reveal in one pass using an entropy bound and a target error tolerance.

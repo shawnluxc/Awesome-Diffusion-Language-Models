@@ -100,6 +100,7 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 | [Blockwise SFT](https://arxiv.org/abs/2508.19529) | arXiv 2025 | [Code](https://github.com/Bowen-Sun-0728/Blockwise-SFT) | — |
 | [Dream 7B](https://arxiv.org/abs/2508.15487) | arXiv 2025 | [Code](https://github.com/DreamLM/Dream) | [Weights](https://huggingface.co/Dream-org/Dream-v0-Base-7B) |
 | [MDPO](https://arxiv.org/abs/2508.13148) | arXiv 2025 | [Code](https://github.com/autonomousvision/mdpo) | — |
+| [UNCODE](https://arxiv.org/abs/2508.13021) | [ACL 2026](https://aclanthology.org/2026.acl-long.311/) | [Code](https://github.com/NEUIR/Uncode) | — |
 | [Sparse-dLLM](https://arxiv.org/abs/2508.02558) | arXiv 2025 | [Code](https://github.com/OpenMOSS/Sparse-dLLM) | — |
 | [WINO](https://arxiv.org/abs/2507.18578) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/435cce71b4007699041dfffa4f034079-Abstract-Conference.html) | [Code](https://github.com/Feng-Hong/WINO-DLLM) | — |
 | [wd1](https://arxiv.org/abs/2507.08838) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f381114cf5aba4e45552869863deaaa7-Abstract-Conference.html) | [Code](https://github.com/xiaohangt/wd1) | — |

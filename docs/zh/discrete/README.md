@@ -4,7 +4,7 @@
 
 加噪后的状态是词元编号、掩码或其他离散取值。
 
-[基础理论与目标函数 (15)](#topic-foundations) · [模型家族与预训练 (37)](#topic-models) · [对齐、蒸馏与推理训练 (39)](#topic-training) · [采样与推理系统 (101)](#topic-inference) · [评测与分析 (12)](#topic-evaluation) · [应用 (12)](#topic-applications)
+[基础理论与目标函数 (15)](#topic-foundations) · [模型家族与预训练 (37)](#topic-models) · [对齐、蒸馏与推理训练 (39)](#topic-training) · [采样与推理系统 (102)](#topic-inference) · [评测与分析 (12)](#topic-evaluation) · [应用 (12)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -231,7 +231,7 @@
 
 ## 采样与推理系统
 
-[并行揭示与词元顺序 (28)](#sampling-order) · [缓存、稀疏注意力与部署 (24)](#sampling-cache) · [重新掩码与纠错 (11)](#sampling-edit) · [块大小、输出长度与停止条件 (13)](#sampling-length) · [推测解码与轨迹搜索 (17)](#sampling-search) · [蒸馏与少步采样 (5)](#sampling-fewstep) · [其他采样方法 (3)](#sampling-other)
+[并行揭示与词元顺序 (29)](#sampling-order) · [缓存、稀疏注意力与部署 (24)](#sampling-cache) · [重新掩码与纠错 (11)](#sampling-edit) · [块大小、输出长度与停止条件 (13)](#sampling-length) · [推测解码与轨迹搜索 (17)](#sampling-search) · [蒸馏与少步采样 (5)](#sampling-fewstep) · [其他采样方法 (3)](#sampling-other)
 
 <a id="sampling-order"></a>
 
@@ -264,6 +264,7 @@
 | [DiffuTester: Accelerating Unit Test Generation for Diffusion LLMs via Mining Structural Pattern](https://arxiv.org/abs/2509.24975) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1046/) | [代码](https://github.com/THU-Agent/DiffuTester) |
 | [Enabling Approximate Joint Sampling in Diffusion LMs](https://arxiv.org/abs/2509.22738) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149410) | — |
 | [Reward-Weighted Sampling: Enhancing Non-Autoregressive Characteristics in Masked Diffusion LLMs](https://arxiv.org/abs/2509.00707) | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1754/) | — |
+| [Empirical Analysis of Decoding Biases in Masked Diffusion Models](https://arxiv.org/abs/2508.13021) | [ACL 2026](https://aclanthology.org/2026.acl-long.311/) | [代码](https://github.com/NEUIR/Uncode) |
 | [Accelerating Diffusion Large Language Models with SlowFast Sampling: The Three Golden Principles](https://arxiv.org/abs/2506.10848) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/08487598819cba9feca884ef0d442950-Abstract-Conference.html) | [代码](https://github.com/LiangrunFlora/Slow-Fast-Sampling) |
 | [Accelerating Diffusion LLMs via Adaptive Parallel Decoding](https://arxiv.org/abs/2506.00413) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4c7d31b2da05a17f15101db5b37a1e24-Abstract-Conference.html) | [代码](https://github.com/danielmisrael/apd) |
 | [Accelerated Sampling from Masked Diffusion Models via Entropy Bounded Unmasking](https://arxiv.org/abs/2505.24857) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/510e22f4a2da5212a64f1591736e2eaf-Abstract-Conference.html) | — |
@@ -296,6 +297,7 @@
 - **DiffuTester** — 利用同一方法的多个单元测试共有的语法树结构，并行解码对应词元。
 - **ADJUST** — 近似联合采样，以处理同一步并行揭示的多个位置之间的依赖。
 - **RWS** — 用外部奖励模型引导词元选择和去掩码顺序。
+- **UNCODE** — 指出掩码扩散模型基于不确定性解码中的边界偏置与平凡词元偏置，通过免训练的位置轨迹与内容信息量先验校准揭掩顺序。
 - **SlowFast Sampling** — 根据各位置预测的确定性和跨步稳定性，在探索与快速解码之间切换。
 - **APD** — 在扩散语言模型的每一步动态选择同时采样的词元数。
 - **EB-Sampler** — 按熵界和目标误差容限决定一次前向传播揭示多少词元。
