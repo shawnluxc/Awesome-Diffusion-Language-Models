@@ -11,13 +11,13 @@
 
 ## 按加噪状态找论文
 
-**297 篇论文与报告** · 178 篇有作者代码 · 79 篇有已发布权重 · 更新于 2026-12-14
+**305 篇论文与报告** · 181 篇有作者代码 · 80 篇有已发布权重 · 更新于 2026-12-21
 
 | 研究路线 | 篇数 | 模型在处理什么？ |
 | :--- | :--- | :--- |
-| [离散扩散](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/zh/discrete) | 216 | 加噪后的状态是词元编号、掩码或其他离散取值。 |
+| [离散扩散](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/zh/discrete) | 223 | 加噪后的状态是词元编号、掩码或其他离散取值。 |
 | [连续扩散](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/zh/continuous) | 55 | 在词嵌入、单纯形上的连续表示或编码器潜空间中对实数向量去噪。 |
-| [连续流模型](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/zh/flow) | 22 | 学习速度场，把连续状态沿路径推进到文本表征。 |
+| [连续流模型](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/zh/flow) | 23 | 学习速度场，把连续状态沿路径推进到文本表征。 |
 | [跨路线比较与报告](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/zh/cross) | 4 | 比较多条路线的研究，以及开发者尚未披露内部状态的技术报告。 |
 
 [按研究问题浏览](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/topics) · [作者实现与权重](https://github.com/shawnluxc/Awesome-Diffusion-Language-Models/tree/main/docs/resources)

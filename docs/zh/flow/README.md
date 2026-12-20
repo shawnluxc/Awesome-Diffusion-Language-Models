@@ -4,7 +4,7 @@
 
 学习速度场，把连续状态沿路径推进到文本表征。
 
-[基础理论与目标函数 (3)](#topic-foundations) · [模型家族与预训练 (8)](#topic-models) · [对齐、蒸馏与推理训练 (2)](#topic-training) · [采样与推理系统 (6)](#topic-inference) · [评测与分析 (1)](#topic-evaluation) · [应用 (2)](#topic-applications)
+[基础理论与目标函数 (3)](#topic-foundations) · [模型家族与预训练 (8)](#topic-models) · [对齐、蒸馏与推理训练 (3)](#topic-training) · [采样与推理系统 (6)](#topic-inference) · [评测与分析 (1)](#topic-evaluation) · [应用 (2)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -60,12 +60,14 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [GLaD: Global Latent Diffusion for Flexible Reasoning](https://arxiv.org/abs/2612.20502) | arXiv 2026 | — |
 | [Self-Regularized Flow Language Models](https://arxiv.org/abs/2610.37115) | arXiv 2026 | — |
 | [Rectified Language Flow](https://arxiv.org/abs/2610.33811) | arXiv 2026 | — |
 
 <details>
 <summary>逐篇导读</summary>
 
+- **GLaD** — 把推理链压缩成高斯潜变量块，并在线性噪声到数据路径上学习速度场。生成的潜变量块为文本解码器提供条件；文中加速比为估算，并非完整测试集的计时。
 - **SERF** — 教师读取同一插值路径上更干净的位置，为带噪输入补充蒸馏监督。
 - **ReLF** — 结合固定词嵌入、带正则的再流训练和促使轨迹落到合法词元的输出分数。
 

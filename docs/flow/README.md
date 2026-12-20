@@ -4,7 +4,7 @@
 
 A learned velocity transports continuous states toward text representations.
 
-[Foundations and objectives (3)](#topic-foundations) · [Model families and pretraining (8)](#topic-models) · [Alignment, distillation and reasoning (2)](#topic-training) · [Sampling and serving (6)](#topic-inference) · [Evaluation and analysis (1)](#topic-evaluation) · [Applications (2)](#topic-applications)
+[Foundations and objectives (3)](#topic-foundations) · [Model families and pretraining (8)](#topic-models) · [Alignment, distillation and reasoning (3)](#topic-training) · [Sampling and serving (6)](#topic-inference) · [Evaluation and analysis (1)](#topic-evaluation) · [Applications (2)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -60,12 +60,14 @@ A learned velocity transports continuous states toward text representations.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [GLaD: Global Latent Diffusion for Flexible Reasoning](https://arxiv.org/abs/2612.20502) | arXiv 2026 | — |
 | [Self-Regularized Flow Language Models](https://arxiv.org/abs/2610.37115) | arXiv 2026 | — |
 | [Rectified Language Flow](https://arxiv.org/abs/2610.33811) | arXiv 2026 | — |
 
 <details>
 <summary>Reading notes</summary>
 
+- **GLaD** — Compresses reasoning chains into Gaussian latent blocks and learns a velocity along a linear noise-to-data path. The generated blocks condition a text decoder; reported inference speedups are estimates, not full-test timing.
 - **SERF** — A teacher sees a cleaner point on the same interpolation path and supplies extra supervision for noisy inputs.
 - **ReLF** — Combines fixed embeddings with regularized reflow and logits designed to settle onto a valid token.
 
