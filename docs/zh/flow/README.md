@@ -4,7 +4,7 @@
 
 学习速度场，把连续状态沿路径推进到文本表征。
 
-[基础理论与目标函数 (3)](#topic-foundations) · [模型家族与预训练 (8)](#topic-models) · [对齐、蒸馏与推理训练 (3)](#topic-training) · [采样与推理系统 (6)](#topic-inference) · [评测与分析 (1)](#topic-evaluation) · [应用 (2)](#topic-applications)
+[基础理论与目标函数 (4)](#topic-foundations) · [模型家族与预训练 (10)](#topic-models) · [对齐、蒸馏与推理训练 (3)](#topic-training) · [采样与推理系统 (8)](#topic-inference) · [评测与分析 (1)](#topic-evaluation) · [应用 (2)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -12,6 +12,7 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [One-Step Generalization in Continuous Flows for Categorical Data](https://arxiv.org/abs/2612.31842) | arXiv 2026 | [代码](https://github.com/MananAg007/flm_memorization) |
 | [ConvergeFlow: Language Flow with Provable Convergence to Token Embeddings](https://arxiv.org/abs/2608.23551) | arXiv 2026 | [代码](https://github.com/Na-Li66/ConvergeFlow) |
 | [Language Modeling with Hyperspherical Flows](https://arxiv.org/abs/2605.11125) | arXiv 2026 | [代码](https://github.com/jdeschena/s-flm) · [权重](https://huggingface.co/jdeschena/s-flm) |
 | [Flow Map Language Models: One-step Language Modeling via Continuous Denoising](https://arxiv.org/abs/2602.16813) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/152052) | [代码](https://github.com/david3684/flm) · [权重](https://huggingface.co/david3684/FMLM-B-OWT) |
@@ -19,6 +20,7 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **One-Step Flow Generalization** — 将类别序列嵌入连续空间，推导最优流映射，再直接训练神经网络近似该映射，以排除 ODE 积分的影响；包含受控文法和排列实验。
 - **ConvergeFlow** — 把预测端点约束在词嵌入的凸包中，并分析生成轨迹收敛到合法词元的条件。
 - **S-FLM** — 在低维超球面上学习词向量的旋转轨迹，减小显式词表独热表示的开销。
 - **FMLM** — 把独热词表示上的连续流蒸馏成流映射，实现单步或少步序列生成。
@@ -31,7 +33,9 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [PITA: Unified Multimodal Flow Modeling in Raw Pixel Space](https://arxiv.org/abs/2612.30448) | arXiv 2026 | — |
 | [Unified Continuous Diffusion for Multimodal Modeling](https://arxiv.org/abs/2612.06732) | arXiv 2026 | — |
+| [Towards Training Your Language Flow Model from Scratch](https://arxiv.org/abs/2612.06003) | arXiv 2026 | [代码](https://huggingface.co/black-forest-labs/flung-8b/blob/main/modeling_flung.py) · [权重](https://huggingface.co/black-forest-labs/flung-8b) |
 | [SwaFlow: A Fully Open Suite for Studying Riemannian Flow Language Models Across Training and Scale](https://arxiv.org/abs/2611.38244) | arXiv 2026 | [代码](https://github.com/swallow-llm/swaflow-suite) · [权重](https://huggingface.co/tokyotech-llm/SwaFlow-3B-EMA) |
 | [CoRe: Jointly Learning Contextual Representations for Understanding and Generation](https://arxiv.org/abs/2611.31397) | arXiv 2026 | — |
 | [Large Flow Language Models](https://arxiv.org/abs/2610.28559) | arXiv 2026 | [代码](https://github.com/lafa-gh/large-flow-lms) · [权重](https://huggingface.co/lafa-hf/lafa-0.5B) |
@@ -43,7 +47,9 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **PITA** — 同一流 Transformer 建模连续文字嵌入和原始图像像素。用置信度门控的并行文本解码把演化中的嵌入转为离散词元；推理不使用视觉编解码器。
 - **Unified Continuous Diffusion** — 同一个去噪器对图像潜变量和冻结的 T5 文本嵌入做流匹配。在受控预训练中比较不同文本目标；生成前需指定文本长度。
+- **FLUNG 8B** — 从头用变分流匹配训练连续词元嵌入去噪的语言流模型，再进行流映射蒸馏和对话后训练。公开研究检查点附推理实现。
 - **SwaFlow** — 在连续超球面上演化文本表征。发布训练状态和同数据的自回归对照，使用干净前缀补训练可改善模型按已知文本生成的能力。
 - **CoRe** — 从头联合学习图像和文本的上下文表征，将高斯噪声输运到相应空间；图生文先演化连续文本状态，再读出词元。
 - **Lafa** — 将分块流模型扩展到 80 亿参数，块间读取因果上下文，块内异步生成。
@@ -79,6 +85,8 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Lock Settled Tokens: Accelerating Continuous Diffusion Language Models by Decoupling State Evolution from Recomputation](https://arxiv.org/abs/2612.32271) | arXiv 2026 | — |
+| [AdaELF: Adaptive Sampling for Efficient Embedded Language Flows via Convergence-Aware Early Stopping and x̂₀-Decoding](https://arxiv.org/abs/2612.23806) | AAAI 2027 (accepted) | — |
 | [BCT: Bayes-Consistent Tempering for Flow Language Models](https://arxiv.org/abs/2610.27641) | arXiv 2026 | [代码](https://github.com/daioba/bct) · [权重](https://huggingface.co/daisuk30ba/BCT) |
 | [Improving Few-Step Language Flows with Untied Self-Conditioning](https://arxiv.org/abs/2608.22244) | arXiv 2026 | — |
 | [Self-conditioned Flow Map Language Models via Fixed-point Flows](https://arxiv.org/abs/2607.00714) | arXiv 2026 | [代码](https://github.com/Ugness/self-conditioned-fmlm) · [权重](https://huggingface.co/wonjKim/self-conditioned-fmlm) |
@@ -89,6 +97,8 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Lock Settled Tokens** — ELF 的各位置在干净预测趋稳后停止重新计算，复用表征但连续状态仍随采样器演化。打包仍活跃的位置，而不是直接冻结噪声状态。
+- **AdaELF** — 监测连续两次干净嵌入估计的变化，趋稳后按样本提前结束 ELF 轨迹并从估计值解码。区分评估次数减少与实际耗时加速。
 - **BCT** — 调整语言流采样温度时，同时修正带噪状态的概率和相应的传输动力学。
 - **Untied Self-Conditioning** — 分开建模语言流中的自条件作用，检验这种设计在少步推理时的效果。
 - **Self-conditioned Flow Maps** — 将自条件解释为不动点迭代，并把这种迭代引入少步语言流映射。

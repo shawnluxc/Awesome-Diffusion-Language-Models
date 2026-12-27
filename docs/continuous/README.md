@@ -4,7 +4,7 @@
 
 The noisy state is a real-valued vector, such as a token embedding, simplex logit or encoded latent.
 
-[Foundations and objectives (14)](#topic-foundations) · [Model families and pretraining (18)](#topic-models) · [Alignment, distillation and reasoning (6)](#topic-training) · [Sampling and serving (6)](#topic-inference) · [Evaluation and analysis (5)](#topic-evaluation) · [Applications (6)](#topic-applications)
+[Foundations and objectives (14)](#topic-foundations) · [Model families and pretraining (19)](#topic-models) · [Alignment, distillation and reasoning (6)](#topic-training) · [Sampling and serving (7)](#topic-inference) · [Evaluation and analysis (5)](#topic-evaluation) · [Applications (6)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -53,10 +53,11 @@ The noisy state is a real-valued vector, such as a token embedding, simplex logi
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks](https://arxiv.org/abs/2612.40371) | arXiv 2026 | — |
 | [Into the Continuum: Efficient Semi-Continuous Diffusion LLMs](https://arxiv.org/abs/2612.16310) | arXiv 2026 | [Code](https://github.com/xyangzhou/SC-dLLM) · [Weights](https://huggingface.co/xyangzhou/SC-dLLM) |
 | [LLaCO: Continuous Diffusion for Large Language Models with Competition-Aware Semantic Scheduling](https://arxiv.org/abs/2610.32604) | arXiv 2026 | [Code](https://github.com/WhenGIX/LLaCO) · [Weights](https://huggingface.co/escapist413/LLaCO-8B) |
 | [Cola2: Co-Adaptive Hierarchical Language Modeling with Continuous Semantic Compression and Balanced Discrete Generation](https://arxiv.org/abs/2610.31305) | arXiv 2026 | — |
-| [Denoising Blocks, Not Tokens: Efficient Compressed Continuous Diffusion with Branching Token Realization](https://arxiv.org/abs/2610.09311) | arXiv 2026 | — |
+| [Denoising Blocks, Not Tokens: Efficient Compressed Continuous Diffusion with Branching Token Realization](https://arxiv.org/abs/2610.09311) | ICLR 2027 (accepted) | — |
 | [Denoising Hierarchical Representations: Joint Continuous Diffusion for Language Modeling](https://arxiv.org/abs/2610.08738) | arXiv 2026 | [Code](https://github.com/matol-16/HCDLM) · [Weights](https://huggingface.co/matol-16/hcdlm) |
 | [Large Language Continuous Diffusion Models](https://arxiv.org/abs/2610.02665) | arXiv 2026 | [Code](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B/blob/main/modeling_nemotron_labs_sigma.py) · [Weights](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B) |
 | [AURORA-LM: Autoencoding Unified Representation for Continuous-Latent Diffusion Language Modeling](https://arxiv.org/abs/2608.02602) | arXiv 2026 | [Code](https://github.com/fyv587/AURORA-LM) · [Weights](https://huggingface.co/fyv587/aurora-gpt2-owt) |
@@ -75,6 +76,7 @@ The noisy state is a real-valued vector, such as a token embedding, simplex logi
 <details>
 <summary>Reading notes</summary>
 
+- **Flow MoT / IAC** — Adapts Qwen3-0.6B with a causal prefix encoder and a separate block denoiser operating on Gaussian-corrupted continuous token embeddings. Intrinsic Adaptive Commitment commits a confident leading span without separate AR verification; speculative verification is also evaluated.
 - **SC-dLLM** — Converts autoregressive checkpoints to blockwise generation: each block starts masked, unresolved positions retain stochastic continuous embeddings, and confident predictions become discrete tokens. The release includes training and inference.
 - **LLaCO** — Measures when noisy embeddings switch their nearest token and uses those competitions to shape the noise schedule.
 - **Cola2** — Learns variable semantic spans and balances compressed continuous generation against discrete reconstruction.
@@ -127,6 +129,7 @@ The noisy state is a real-valued vector, such as a token embedding, simplex logi
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](https://arxiv.org/abs/2612.41338) | arXiv 2026 | [Code](https://github.com/polyadic-research/cdlm_solver) |
 | [A Step in the Right Place: Understanding and Optimizing Timestep Placement in Continuous Diffusion Language Models](https://arxiv.org/abs/2610.15527) | arXiv 2026 | — |
 | [FastDiSS: Few-step Match Many-step Diffusion Language Model on Sequence-to-Sequence Generation](https://arxiv.org/abs/2604.05551) | [Findings of ACL 2026](https://aclanthology.org/2026.findings-acl.870/) | — |
 | [DLM-One: Diffusion Language Models for One-Step Sequence Generation](https://arxiv.org/abs/2506.00290) | arXiv 2025 | — |
@@ -137,6 +140,7 @@ The noisy state is a real-valued vector, such as a token embedding, simplex logi
 <details>
 <summary>Reading notes</summary>
 
+- **CDLM-Solver** — Extrapolates changes in continuous denoiser predictions to strengthen feedback between positions, concentrating evaluations in noise ranges where inter-token influence is strong. The same pretrained checkpoints are used; code implements inference.
 - **StepTune** — At a fixed step budget, optimizes where the sampler evaluates the denoiser along its trajectory.
 - **FastDiSS** — Perturbs the self-conditioning input during training to mimic the errors made by few-step conditional samplers.
 - **DLM-One** — Distills a pretrained diffusion teacher into a one-step generator in embedding or simplex space.

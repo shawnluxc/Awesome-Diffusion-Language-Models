@@ -4,7 +4,7 @@
 
 Benchmarks, comparisons and technical reports spanning families or leaving the state unspecified.
 
-[Model families and pretraining (1)](#topic-models) · [Alignment, distillation and reasoning (1)](#topic-training) · [Evaluation and analysis (2)](#topic-evaluation)
+[Model families and pretraining (1)](#topic-models) · [Alignment, distillation and reasoning (1)](#topic-training) · [Evaluation and analysis (4)](#topic-evaluation)
 
 <a id="topic-models"></a>
 
@@ -42,12 +42,16 @@ Benchmarks, comparisons and technical reports spanning families or leaving the s
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Auxiliary Tasks for Mitigating Shortcut Learning in Autoregressive and Diffusion Language Models](https://arxiv.org/abs/2612.26432) | arXiv 2026 | — |
+| [Raster or Random? Let the Data Decide](https://arxiv.org/abs/2612.26031) | arXiv 2026 | [Code](https://github.com/shilianghe007/RasterOrRandom) |
 | [Diffusion Large Language Models as Judges: Accuracy, Latency and Biases](https://arxiv.org/abs/2611.36705) | EACL 2027 (accepted) | [Code](https://github.com/epfl-mints/dllms-as-judges) |
 | [Generative Frontiers: Why Evaluation Matters for Diffusion Language Models](https://arxiv.org/abs/2604.02718) | arXiv 2026 | — |
 
 <details>
 <summary>Reading notes</summary>
 
+- **Auxiliary Tasks for Shortcut Learning** — Compares small masked-diffusion and autoregressive models on a synthetic location-tracking task, testing auxiliary graph supervision to reduce shortcut learning. The result is task-specific.
+- **Raster or Random** — Controls token order independently of the training and inference architecture in a shared causal-attention setup. Uses reordered synthetic dependencies to study fixed versus random generation order across modalities.
 - **dLLMs as Judges** — Compares diffusion judges with capability-matched autoregressive judges on human agreement, latency and nine biases. The code is for evaluation and analysis.
 - **Generative Frontiers** — Relates sample entropy to generative perplexity and compares samplers across a range of settings.
 

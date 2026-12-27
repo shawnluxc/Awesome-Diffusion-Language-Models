@@ -4,7 +4,7 @@
 
 The noisy state is a token ID, a mask or another categorical value.
 
-[Foundations and objectives (15)](#topic-foundations) · [Model families and pretraining (37)](#topic-models) · [Alignment, distillation and reasoning (41)](#topic-training) · [Sampling and serving (105)](#topic-inference) · [Evaluation and analysis (13)](#topic-evaluation) · [Applications (12)](#topic-applications)
+[Foundations and objectives (17)](#topic-foundations) · [Model families and pretraining (44)](#topic-models) · [Alignment, distillation and reasoning (47)](#topic-training) · [Sampling and serving (115)](#topic-inference) · [Evaluation and analysis (16)](#topic-evaluation) · [Applications (13)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -12,6 +12,8 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Reveal Policies in Diffusion Language Models](https://arxiv.org/abs/2612.37904) | arXiv 2026 | — |
+| [Rethinking Tokenization for Discrete Diffusion Language Models](https://arxiv.org/abs/2612.33198) | arXiv 2026 | — |
 | [Finite-Round Theory of Discrete Diffusion: Dependency Depth and Space-Time Information Bounds](https://arxiv.org/abs/2612.09773) | AAAI 2027 | — |
 | [A Minimal Masked Diffusion Language Model as an Associative Memory](https://arxiv.org/abs/2611.36479) | arXiv 2026 | — |
 | [SemanticDLM+: Improving Diffusion LLMs through Bias-variance Trade-off in Transition Kernel Design](https://arxiv.org/abs/2606.15327) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149281) | — |
@@ -31,6 +33,8 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **Reveal Policies** — Characterizes how reveal policies using the same masked-token conditionals induce different final answer distributions when conditionals are incompatible, and optimizes terminal utility under evaluation budgets.
+- **Rethinking Tokenization** — Decomposes parallel factorization error by interaction order, showing equally long lossless tokenizations can differ in their conditional dependence and comparing BPE, WordPiece, Unigram and WPMI merges.
 - **Finite-Round Theory of Discrete Diffusion** — Separates continuous-time horizon from sequential denoising rounds; studies layered dependencies and information transfer across cuts in local samplers.
 - **Associative Memory** — Uses a single-layer denoiser and binary training sequences to analyze when masked diffusion retrieves memorized examples from partial observations.
 - **SemDLM+** — Studies semantic corruption kernels and adds global transitions and a sampling penalty to preserve diversity.
@@ -55,6 +59,13 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training](https://arxiv.org/abs/2612.37545) | arXiv 2026 | [Code](https://github.com/Rhine-AI-Lab/basil) · [Weights](https://huggingface.co/collections/Rhine-AI/basil) |
+| [DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone](https://arxiv.org/abs/2612.36106) | arXiv 2026 | — |
+| [SelfBlock: Self-Block Diffusion for Sequence Modeling](https://arxiv.org/abs/2612.36030) | arXiv 2026 | — |
+| [HALO: Hybrid Attention-Linear Block Diffusion Language Models](https://arxiv.org/abs/2612.33231) | arXiv 2026 | — |
+| [DiffAR: Intra-Block Autoregressive Decoding for Efficient Diffusion Language Models](https://arxiv.org/abs/2612.30417) | arXiv 2026 | — |
+| [TriAD: A Tri-Mode Autoregressive-Diffusion Language Model](https://arxiv.org/abs/2612.29567) | arXiv 2026 | [Code](https://github.com/GATECH-EIC/TriAD) · [Weights](https://huggingface.co/GaTech-EIC/Qwen3-8B-TriAD) |
+| [Don't Restart the Loop: Carrying State in Looped Diffusion Language Models](https://arxiv.org/abs/2612.24815) | arXiv 2026 | — |
 | [Solving One Problem with Another: Linear-Cost Diffusion for Long-Context Language Modeling](https://arxiv.org/abs/2612.05460) | arXiv 2026 | — |
 | [Clover-35B-A3B-Preview Technical Report](https://arxiv.org/abs/2611.24636) | arXiv 2026 | [Code](https://github.com/DiffuSpace/Clover-35B-A3B-Preview) · [Weights](https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview) |
 | [Zarya: A Hybrid Autoregressive--Masked Diffusion Language Model with Flexible Training and Dual-Mode Inference](https://arxiv.org/abs/2609.19868) | arXiv 2026 | [Code](https://github.com/ai-forever/zarya) · [Weights](https://huggingface.co/ai-forever/Zarya-1.7B) |
@@ -96,6 +107,13 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **Basil 1B** — Starts each 32-token block with uniform categorical noise and refines it using a shared five-block core repeated inside each forward. Trained from scratch; public code supports training and inference, and the base and TSD checkpoints contain actual weights.
+- **DiffuMamba-H-8B** — Trains a block-masked LM from scratch using 26 bidirectional Mamba-2 and six attention layers. Most layers retain fixed-size recurrent state; complementary masked views and clean context supervise all blocks in one forward.
+- **SelfBlock** — Uses a chunk-local clean context encoder for adjacent blocks and reuses denoiser-produced final-layer KV across reader layers for distant chunks. Training builds those distant states from masked reference text; sampling uses states from before the final block reveal.
+- **HALO** — Adapts hybrid attention/Gated DeltaNet backbones to block masking via decomposed bidirectional updates and a separate memory of prior denoising predictions, preserving compact prefix state.
+- **DiffAR** — Bidirectionally encodes masked blocks but emits their tokens with a causal decoder under dual denoising and exact next-token supervision. Token refresh and block refresh use the same weights; emission is not fully parallel.
+- **TriAD** — Adds switchable low-rank adapters and separate norms to a frozen AR model for discrete block denoising or self-speculation, with unchanged AR verification. Published adapter weights include norms, embeddings and output head rather than a full new backbone.
+- **Carrying State in Looped DLMs** — Distinguishes recurrent depth inside a denoiser call from the masked-token denoising trajectory. Transfers hidden states, predictions or final loop state across denoising steps rather than retaining only the updated categorical canvas.
 - **LaLanD** — Combines absorbing-mask diffusion with separate forward and reverse RWKV-7 streams; the recurrent backbone sees the updated token canvas each round.
 - **Clover-35B-A3B-Preview** — Adapts gated delta networks to block diffusion, combining recurrent history with bidirectional attention inside each block.
 - **Zarya** — Combines autoregressive and masked diffusion training in one network with two decoding modes.
@@ -142,13 +160,17 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
-| [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437) | arXiv 2026 | [Code](https://github.com/yhsure/joint-discrete-diffusion) · [Weights](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [Flexible Reveal-Orders for Reinforcement Learning of Masked Diffusion Language Models](https://arxiv.org/abs/2612.35007) | arXiv 2026 | — |
+| [REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches](https://arxiv.org/abs/2612.34146) | ICLR 2027 (accepted) | — |
+| [Student Anchoring for Few-Step Distillation of Unified Masked Diffusion Models](https://arxiv.org/abs/2612.32009) | arXiv 2026 | — |
+| [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437) | ICLR 2027 (accepted) | [Code](https://github.com/yhsure/joint-discrete-diffusion) · [Weights](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [Focused Diffusion: Improving Diffusion Vision-Language Models through Modality-Aware Masking](https://arxiv.org/abs/2612.27166) | arXiv 2026 | — |
 | [Fast Block Diffusion Training via Multi-Mask Context Sharing](https://arxiv.org/abs/2612.26899) | arXiv 2026 | — |
 | [Teaching Masked Diffusion Language Models to Say Nothing](https://arxiv.org/abs/2612.16095) | arXiv 2026 | [Code](https://github.com/JDevasier/token-abstention-training) · [Weights](https://huggingface.co/anon-2027-tat/iLLaDA-8B-Instruct-TAT) |
 | [The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse](https://arxiv.org/abs/2612.13531) | arXiv 2026 | [Code](https://github.com/Perseus037/FoldBlock) |
 | [cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding](https://arxiv.org/abs/2612.11346) | arXiv 2026 | — |
 | [The Canvas Reads the Tail: Diagnosing and Fixing Stopping in Masked-Diffusion VLMs for Table-to-LaTeX](https://arxiv.org/abs/2612.08794) | arXiv 2026 | — |
-| [Autoregressive-to-Block-Diffusion Transfer Needs Its Anchor](https://arxiv.org/abs/2612.07364) | arXiv 2026 | — |
+| [Autoregressive-to-Block-Diffusion Transfer Needs Its Anchor](https://arxiv.org/abs/2612.07364) | arXiv 2026 | [Code](https://github.com/Fenghaibo-git/ReAnchor) |
 | [Distilling Language Knowledge Across Generative Processes](https://arxiv.org/abs/2612.03006) | arXiv 2026 | — |
 | [Looking Back to Forget: Self-Anchored Unlearning Along the Generation Trajectory of Diffusion Language Models](https://arxiv.org/abs/2612.02055) | arXiv 2026 | — |
 | [Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models](https://arxiv.org/abs/2611.39463) | arXiv 2026 | — |
@@ -156,6 +178,7 @@ The noisy state is a token ID, a mask or another categorical value.
 | [Rethinking Knowledge Distillation for Diffusion Language Models](https://arxiv.org/abs/2611.33670) | arXiv 2026 | — |
 | [TAP: Policy Interfaces for Diffusion Language Models](https://arxiv.org/abs/2611.30406) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2623/) | — |
 | [ReMaRL: Learning to Unmask and Remask in Frozen Diffusion Language Models](https://arxiv.org/abs/2611.22576) | arXiv 2026 | [Code](https://github.com/EgorShibaev/remarl) |
+| [Temporal Self-Distillation: Faster Inference in Discrete Diffusion Language Models](https://arxiv.org/abs/2609.15177) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | — |
 | [OPTD: On-Policy Transition Distillation with Consistency-Guided Adaptive Compression for Few-Step Diffusion Language Models](https://arxiv.org/abs/2608.02942) | AAAI 2027 | — |
 | [Trace-Based On-Policy Distillation for Masked Diffusion Language Models](https://arxiv.org/abs/2607.16872) | arXiv 2026 | — |
 | [Mask-Aware Policy Gradients for Diffusion Language Models](https://arxiv.org/abs/2607.15200) | COLM 2026 | [Code](https://github.com/Haran71/mask-aware-policy-gradients) |
@@ -169,6 +192,7 @@ The noisy state is a token ID, a mask or another categorical value.
 | [TRIMS: Trajectory-Ranked Instruction Masked Supervision for Diffusion Language Models](https://arxiv.org/abs/2604.00666) | arXiv 2026 | — |
 | [Reinforcement Learning for Diffusion LLMs with Entropy-Guided Step Selection and Stepwise Advantages](https://arxiv.org/abs/2603.12554) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/154650) | [Code](https://github.com/vishnutez/egspo-dllm-rl) · [Weights](https://huggingface.co/fatemehdoudi97/egspo-llada-8b) |
 | [Scaling Beyond Masked Diffusion Language Models](https://arxiv.org/abs/2602.15014) | [ICML 2026](https://proceedings.mlr.press/v306/sahoo26a.html) | [Code](https://github.com/s-sahoo/scaling-dllms) |
+| [Loop-Distill: Refining Information Flow in Diffusion Language Models](https://www.preprints.org/manuscript/202612.2527) | Preprints.org (preprint) 2026 | — |
 | [Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective](https://arxiv.org/abs/2512.03759) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0907335ecf28faf15be54485dbcbe70e-Abstract-Conference.html) | [Code](https://github.com/ML-GSAI/ESPO) · [Weights](https://huggingface.co/GSAI-ML/ESPO-MATH) |
 | [SPG: Sandwiched Policy Gradient for Masked Diffusion Language Models](https://arxiv.org/abs/2510.09541) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/2a2de7a4dcda5c6aac2db8cd771e6a47-Abstract-Conference.html) | [Code](https://github.com/facebookresearch/SPG) |
 | [Enhancing Reasoning for Diffusion LLMs via Distribution Matching Policy Optimization](https://arxiv.org/abs/2510.08233) | [ICML 2026](https://proceedings.mlr.press/v306/zhu26o.html) | [Code](https://github.com/yuchen-zhu-zyc/DMPO) |
@@ -187,13 +211,17 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **Flexible Reveal-Orders** — Views the exact masked-sequence log-likelihood gradient as a posterior average over reveal orders and interpolates between uniform and single-trajectory surrogates with confidence-based order distributions for RL.
+- **REPRISE** — Distills a dense teacher into a sparse-attention masked diffusion student using reused KV. Selective replay reconstructs only cache computations needed for chosen later-block losses; deployment uses separate prompt and generation refresh schedules.
+- **Student Anchoring** — Distills unified masked text/image models into fewer steps using a lightweight estimator anchored to the evolving student instead of an independent full-parameter auxiliary model. Studies cross-task transfer.
 - **JoDD** — Adds a low-rank linear-chain CRF head to sample missing discrete tokens jointly on frozen diffusion backbones. A reveal-all objective trains the head; the authors release training and sampling code as well as head checkpoints, not new backbone weights.
+- **Focused Diffusion** — Raises the masking probability of target tokens selected using multimodal importance scores from an AR teacher. Tests conversion to discrete block-diffusion VLMs and task-specific finetuning.
 - **Multi-Mask Training** — Shares one clean context across several independently masked copies of a token sequence in one sparse-attention pass. The masked copies cannot attend to each other; the trade-off is fewer distinct sequences for more mask patterns per context.
 - **Token Abstention Training** — Trains a masked model to emit a null token for unused positions, allowing sparse template infilling without changing the canvas size.
 - **FoldBlock** — Diagnoses reversal failures when related facts cross block boundaries. Fine-tunes with single-stream reverse views while retaining the native block-causal decoder and prefix cache at inference.
 - **cd1 / ELPO** — Commits a contiguous run per pass in causal diffusion, avoiding jumps over undecided left context. Uses exact trajectory likelihood for RL under that decoding policy.
 - **Canvas-Decoupled Tail** — Shows that the masked canvas length biases termination in table-to-LaTeX with LLaDA-V; randomizes the training padding extent rather than changing the decoder.
-- **ReAnchor** — Keeps a singleton attention anchor in the first denoising block when transferring an autoregressive checkpoint to block diffusion.
+- **ReAnchor** — Keeps a singleton attention anchor in the first denoising block when transferring an autoregressive checkpoint to block diffusion. The author release includes reproduction and evaluation scripts.
 - **CrossDLM** — Uses a causal teacher’s sequence scores over student-generated completions to supervise candidates given context on both sides of a mask.
 - **SATU** — Uses a frozen copy at earlier, more heavily masked states as a target for unlearning on the generation trajectory, tested on LLaDA and Dream.
 - **Sampler Drift** — Separates the distribution shift caused by independent parallel commits from the error of fitting a self-generated corpus; successive self-distillation changes end-token placement.
@@ -201,6 +229,7 @@ The noisy state is a token ID, a mask or another categorical value.
 - **Rethinking dLM Distillation** — Combines off-policy learning from teacher samples with on-policy trajectory distillation, weighting predictions by teacher confidence and anchoring the moving target.
 - **TAP-DiLM** — Compares typed policy slots and separate heads that decide whether to answer, wait or clarify while a masked response is denoised.
 - **ReMaRL** — Uses final-answer rewards to train a small policy that selects positions to reveal, keep or remask in a frozen LM.
+- **TSD** — Distills early predictions along student-sampled discrete denoising trajectories toward the same model’s distribution at the token’s commitment step, aiming to improve aggressive parallel decoding.
 - **OPTD** — Samples masked states from the student trajectory and compresses the longest verified prefix of future teacher actions that preserves the teacher rollout outcome. The v2 report distinguishes fewer forwards from a modest mean accuracy decline across runs.
 - **Trace-based on-policy distillation** — Aligns teacher predictions to the positions in a student’s own denoising trace for reverse-KL distillation.
 - **Mask-aware policy gradients** — Separates the policy gradient for choosing token values from the gradient for choosing positions to mask.
@@ -214,6 +243,7 @@ The noisy state is a token ID, a mask or another categorical value.
 - **TRIMS** — Uses an autoregressive teacher to rank token reveal orders for masked supervised fine-tuning.
 - **EGSPO** — Selects denoising steps for policy updates using entropy and estimates intermediate advantages from one step.
 - **Scaling beyond masks** — Compares masking, uniform replacement and interpolating noise under a shared language-model scaling study.
+- **Loop-Distill** — Uses a training-only stop-gradient teacher that repeats selected shallow layers of a block-masked student to refine masked representations and distills those states back into the deployed single-pass architecture.
 - **ESPO** — Treats a generated sequence as one action and uses an ELBO surrogate to estimate its likelihood.
 - **SPG** — Uses upper and lower bounds on sequence log-likelihood in policy optimization for masked diffusion.
 - **DMPO** — Matches the policy to a reward-tilted target using a weighted cross-entropy objective.
@@ -235,7 +265,7 @@ The noisy state is a token ID, a mask or another categorical value.
 
 ## Sampling and serving
 
-[Choosing which tokens to reveal (29)](#sampling-order) · [Caching, sparse attention and serving (26)](#sampling-cache) · [Remasking and revision (11)](#sampling-edit) · [Block size, output length and stopping (13)](#sampling-length) · [Speculative decoding and trajectory search (18)](#sampling-search) · [Distillation and fewer sampling steps (5)](#sampling-fewstep) · [Other sampling methods (3)](#sampling-other)
+[Choosing which tokens to reveal (33)](#sampling-order) · [Caching, sparse attention and serving (28)](#sampling-cache) · [Remasking and revision (13)](#sampling-edit) · [Block size, output length and stopping (13)](#sampling-length) · [Speculative decoding and trajectory search (18)](#sampling-search) · [Distillation and fewer sampling steps (5)](#sampling-fewstep) · [Other sampling methods (5)](#sampling-other)
 
 <a id="sampling-order"></a>
 
@@ -243,6 +273,8 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [DP-Diffuse: Differentially Private Inference for Masked Diffusion Language Models](https://arxiv.org/abs/2612.33609) | arXiv 2026 | [Code](https://github.com/rushil-thareja/dp-diffuse-official) |
+| [Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models](https://arxiv.org/abs/2612.30508) | ICLR 2027 (accepted) | — |
 | [DADR: Dependence-Aware Drafting and Revision for Sampling Text from Masked Diffusion Language Models](https://arxiv.org/abs/2612.18366) | arXiv 2026 | [Code](https://github.com/YixiaJack/dadr) |
 | [From Coupling to Adaptation: Proxy Guided Test-Time Decoding for Masked Diffusion Language Models](https://arxiv.org/abs/2612.14222) | arXiv 2026 | — |
 | [RIPPLE: Exploiting Token Stability Propagation for Efficient Diffusion LLM Decoding](https://arxiv.org/abs/2612.09434) | arXiv 2026 | — |
@@ -261,6 +293,7 @@ The noisy state is a token ID, a mask or another categorical value.
 | [FourierSampler: Unlocking Non-Autoregressive Potential in Diffusion Language Models via Frequency-Guided Generation](https://arxiv.org/abs/2601.23182) | [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1851/) | — |
 | [Rethinking Diffusion Decoding via Structural Commitment](https://neurips.cc/virtual/2026/poster/151740) | NeurIPS 2026 | — |
 | [LUGS: Latent-aware Guidance for Efficient Unmasking in Diffusion Large Language Models](https://icml.cc/virtual/2026/poster/61065) | [ICML 2026](https://proceedings.mlr.press/v306/shan26a.html) | — |
+| [ConGO: Consistency-guided Optimization for Parallel Decoding in Discrete Diffusion Models](https://research.ibm.com/publications/congo-consistency-guided-optimization-for-parallel-decoding-in-discrete-diffusion-models) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | — |
 | [Learning Unmasking Policies for Diffusion Language Models](https://arxiv.org/abs/2512.09106) | [ICML 2026](https://proceedings.mlr.press/v306/jazbec26a.html) | — |
 | [From Bits to Rounds: Parallel Decoding with Exploration for Diffusion Language Models](https://arxiv.org/abs/2511.21103) | [ICML 2026](https://proceedings.mlr.press/v306/fu26h.html) | — |
 | [Accelerating Diffusion LLM Inference via Local Determinism Propagation](https://arxiv.org/abs/2510.07081) | arXiv 2025 | [Code](https://github.com/friedrichor/LocalLeap) |
@@ -269,6 +302,7 @@ The noisy state is a token ID, a mask or another categorical value.
 | [DiffuTester: Accelerating Unit Test Generation for Diffusion LLMs via Mining Structural Pattern](https://arxiv.org/abs/2509.24975) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1046/) | [Code](https://github.com/THU-Agent/DiffuTester) |
 | [Enabling Approximate Joint Sampling in Diffusion LMs](https://arxiv.org/abs/2509.22738) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149410) | — |
 | [Reward-Weighted Sampling: Enhancing Non-Autoregressive Characteristics in Masked Diffusion LLMs](https://arxiv.org/abs/2509.00707) | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1754/) | — |
+| [Empirical Analysis of Decoding Biases in Masked Diffusion Models](https://arxiv.org/abs/2508.13021) | [ACL 2026](https://aclanthology.org/2026.acl-long.311/) | [Code](https://github.com/NEUIR/Uncode) |
 | [Accelerating Diffusion Large Language Models with SlowFast Sampling: The Three Golden Principles](https://arxiv.org/abs/2506.10848) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/08487598819cba9feca884ef0d442950-Abstract-Conference.html) | [Code](https://github.com/LiangrunFlora/Slow-Fast-Sampling) |
 | [Accelerating Diffusion LLMs via Adaptive Parallel Decoding](https://arxiv.org/abs/2506.00413) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4c7d31b2da05a17f15101db5b37a1e24-Abstract-Conference.html) | [Code](https://github.com/danielmisrael/apd) |
 | [Accelerated Sampling from Masked Diffusion Models via Entropy Bounded Unmasking](https://arxiv.org/abs/2505.24857) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/510e22f4a2da5212a64f1591736e2eaf-Abstract-Conference.html) | — |
@@ -276,6 +310,8 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **DP-Diffuse** — Applies differential privacy to both discrete token values and the selection of positions committed each step, composing the privacy accounting over the released denoising trajectory. Code implements sampling and accounting.
+- **OSE** — Perturbs the reveal ranking with a Plackett–Luce policy while retaining default token sampling; aggregates diverse answer paths and also evaluates order exploration in RL rollouts.
 - **DADR** — Uses a fitted pairwise cost to choose which masked positions to commit together, then resamples spaced groups of discrete tokens. The implementation covers decoding and evaluation; the reported gains are for open-ended sampling, not greedy math reasoning.
 - **Proxy-Guided Test-Time Decoding** — Separates errors from choosing positions and errors from predicting their values; uses early decoding proxies to adapt the unmasking schedule.
 - **RIPPLE** — When a token prediction stabilizes across rounds, considers adjacent positions, including beyond the active block, for early decoding.
@@ -294,6 +330,7 @@ The noisy state is a token ID, a mask or another categorical value.
 - **FourierSampler** — Uses frequency-domain structure in hidden states to guide sampling across local details and global context.
 - **SCCE** — Expands token groups until they are approximately closed under dependencies, then commits the group.
 - **LUGS** — Uses internal hidden states to guide the search over which masked positions to reveal next.
+- **ConGO** — Selects discrete token updates using compatibility between candidate positions and values, formulating parallel selection as a pairwise optimization problem. The IBM abstract distinguishes function evaluations from actual latency.
 - **Learned unmasking policies** — Uses reinforcement learning to train the policy that selects which masked positions to reveal.
 - **Explore-Then-Exploit** — Uses an information-theoretic analysis of decoding rounds to derive an explore-then-exploit schedule.
 - **LocalLeap** — Reveals tokens around high-confidence anchors using the spatial decay of local prediction consistency.
@@ -302,6 +339,7 @@ The noisy state is a token ID, a mask or another categorical value.
 - **DiffuTester** — Uses syntax-tree patterns shared by unit tests for the same method to decode matching tokens together.
 - **ADJUST** — Approximates joint token sampling to account for dependencies between positions revealed in parallel.
 - **RWS** — Uses an external reward model to guide token selection and steer the unmasking order.
+- **UNCODE (PC-Sampler)** — Calibrates uncertainty-based reveal order using priors for positional trajectories and token informativeness without retraining. The author implementation includes decoding and evaluation for LLaDA and Dream; suggested by @passionate11 in PR #1.
 - **SlowFast Sampling** — Switches between exploratory and fast decoding as token predictions stabilize across positions and steps.
 - **APD** — Dynamically adjusts the number of tokens sampled together in a diffusion language model.
 - **EB-Sampler** — Chooses how many tokens to reveal in one pass using an entropy bound and a target error tolerance.
@@ -314,6 +352,8 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Exploiting Token-Expert Affinity for Efficient Distributed DLM-MoE Inference](https://arxiv.org/abs/2612.34507) | arXiv 2026 | — |
+| [Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models](https://arxiv.org/abs/2612.27657) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [Code](https://github.com/VanHoann/dllm_project) |
 | [TideCache: Training-free KV Caching for Insertion-Deletion Editing in Diffusion Language Models](https://arxiv.org/abs/2612.26137) | AAAI 2027 | [Code](https://github.com/mmjinn/TideCache) |
 | [ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models](https://arxiv.org/abs/2612.21600) | arXiv 2026 | — |
 | [Remember, but Drop the Clocks: Training-Free Denoising Residuals for Multimodal Diffusion Language Models](https://arxiv.org/abs/2612.11920) | arXiv 2026 | — |
@@ -344,6 +384,8 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **Token–Expert Affinity** — Groups correlated token-routing patterns and co-activated experts to coordinate distributed placement, token assignment and runtime adaptation for block diffusion MoEs.
+- **Phase-MoE** — Constrains available experts by the number of masks during block denoising and schedules requests with similar denoising phases to improve expert reuse. Prefill routing remains unrestricted.
 - **TideCache** — When discrete token insertions or deletions move positions, re-rotates cached keys to the new indices and refreshes stale content representations. The release implements inference with DreamOn using existing backbone weights.
 - **ChronoServe** — Co-batches prompt and denoising blocks and handles block transitions on the GPU using pre-leased KV pages. The host reschedules on request arrival or completion; serving gains do not change the discrete token state or sampling rule.
 - **Denoising Residuals** — Carries attention activations across denoising steps after subtracting progress signals estimated separately for masked and committed tokens; hidden-state reuse does not make the token state continuous.
@@ -379,6 +421,8 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference](https://arxiv.org/abs/2612.39913) | arXiv 2026 | — |
+| [When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?](https://arxiv.org/abs/2612.37294) | arXiv 2026 | — |
 | [Closing Performance Gap for Diffusion Language Models under Low Inference Budgets](https://arxiv.org/abs/2611.25763) | arXiv 2026 | — |
 | [Learning When Diffusion Language Models Should Regenerate](https://arxiv.org/abs/2611.17320) | arXiv 2026 | [Code](https://github.com/minhaeoh/DiVR) |
 | [When Should Diffusion Language Models Reconsider Their Commitments?](https://arxiv.org/abs/2611.11551) | arXiv 2026 | — |
@@ -394,6 +438,8 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **BReSC** — Balances token remasking transitions with coordinate-wise detailed balance and controls simultaneous updates using a staleness proxy. The theoretical bias analysis uses idealized assumptions.
+- **Blocking a Copy** — Analyzes why remasked buggy code is often copied back, derives thresholds for suppressing the original token at selected sites, and evaluates local fallbacks versus retries under explicit call budgets.
 - **CaRR** — Remasks selected edits and recovers earlier candidates using an editable model's existing forward passes.
 - **DiVR** — Trains a verifier on end-of-trajectory correctness to decide when to regenerate a block and which candidate to keep.
 - **PURL** — Learns which visible positions to revise, which masks to reveal and which token values to predict.
@@ -525,6 +571,8 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs](https://arxiv.org/abs/2612.40315) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | — |
+| [Two-Stage Hidden-State Safety Monitoring for Masked Diffusion Language Models](https://arxiv.org/abs/2612.28745) | arXiv 2026 | — |
 | [CommitQuant: Commitment-Aware Quantization for Multimodal Diffusion Language Models](https://arxiv.org/abs/2611.35760) | arXiv 2026 | — |
 | [On the Importance of Hidden-State Refinement in Masked Diffusion Language Models](https://arxiv.org/abs/2611.32416) | arXiv 2026 | — |
 | [Quantizing Diffusion LLMs under Parallel Decoding: Commitment Risk and the Parallelism Tax](https://arxiv.org/abs/2611.30587) | arXiv 2026 | — |
@@ -532,6 +580,8 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **GLUQuant** — Quantizes DiffusionGemma expert matrices based on shared gate/up activation subspaces and expert-specific down projections, distinguishing shared and private directions under a bit budget. Changes weights, not the categorical denoising state.
+- **Two-Stage Safety Monitor** — Uses a hidden-state probe on the initial masked canvas and a second probe on the completed canvas to monitor safety; the second stage adds a forward pass, not a measured latency figure.
 - **CommitQuant** — Calibrates decoder quantization to preserve which positions and values the full-precision model commits, rather than using feature error alone.
 - **CSRR** — Carries detached final-layer features from one denoising step into the next while retaining discrete masked-token updates.
 - **DECAL** — Studies W4A4 under cached confidence-threshold decoding: quantization can change forced commits and increase forward passes even when top predictions are unchanged.
@@ -544,6 +594,9 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Does the Denoising Trajectory Reveal the Source of Uncertainty in Diffusion Language Models?](https://arxiv.org/abs/2612.40478) | ICLR 2027 (accepted) | [Code](https://github.com/SimeonAllmendinger/soul) |
+| [SpanBench: When Does Bidirectional Generation Help? Masked Diffusion for Multi-Span Infilling and Local Editing](https://arxiv.org/abs/2612.34167) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [Code](https://github.com/moonshot-s/spanbench) |
+| [When One Sequence Stops: Stopping Semantics and Batched Expert Computation in Diffusion Language Model Serving](https://arxiv.org/abs/2612.29041) | arXiv 2026 | — |
 | [Hallucination Detection in Diffusion Language Models via Sparse Token Informativeness](https://arxiv.org/abs/2612.28946) | arXiv 2026 | — |
 | [Where, When, and How to Steer Diffusion Language Models](https://arxiv.org/abs/2612.11158) | arXiv 2026 | — |
 | [Separating Rate from Signal in Per-Token Masking Schedules in Diffusion Language Models](https://arxiv.org/abs/2612.07723) | NeurIPS 2026 PriGM Workshop | — |
@@ -561,6 +614,9 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **SOUL** — Examines whether position-by-step uncertainty signals from a masked token canvas separate ambiguity, missing knowledge and other sources of uncertainty. Releases benchmark and trajectory analysis code.
+- **SpanBench** — Compares Dream-Coder multi-span discrete mask infilling with its autoregressive initializer under controlled length hints and code-editing tasks; reports the limits of generalizing from shared-name infilling to open-ended edits. Public code covers evaluation.
+- **Stopping Semantics** — Measures how freezing completed rows during batched MoE denoising can change other requests’ outputs. Separates raw-token stopping behavior from aggregate task accuracy and compares fixed batches with solo decoding.
 - **Sparse Token Informativeness** — Uses late masked-region entropy and large uncertainty shifts after particular token commitments to detect hallucinations from one denoising run, without fitting an auxiliary detector.
 - **Diffusion Activation Steering** — Compares interventions on prompt, committed and masked positions under matched settings; separates steering location, timing and strength.
 - **Per-Token Masking Schedule Controls** — Uses matched masking schedules to separate average masking rate, weight dispersion and assigning weights to particular tokens.
@@ -583,6 +639,7 @@ The noisy state is a token ID, a mask or another categorical value.
 
 | Paper | Venue | Resources |
 | :--- | :--- | :--- |
+| [Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models](https://arxiv.org/abs/2612.26721) | arXiv 2026 | [Code](https://github.com/TalOved1/RtR) |
 | [TIDEmark: Joint Token Watermarking for Diffusion Language Models via Multi-Marginal Optimal Transport](https://arxiv.org/abs/2611.39168) | arXiv 2026 | [Code](https://github.com/omerlux/TIDEmark) |
 | [StreamDLM: Streaming Video Understanding with Diffusion Large Language Model](https://arxiv.org/abs/2611.38688) | arXiv 2026 | — |
 | [Diffuse to Compress: Leveraging Diffusion LMs for Lossless Compression](https://arxiv.org/abs/2608.11249) | arXiv 2026 | — |
@@ -599,6 +656,7 @@ The noisy state is a token ID, a mask or another categorical value.
 <details>
 <summary>Reading notes</summary>
 
+- **Remask to Repair** — Locates suspicious lines with masked reconstruction, fills local edits using a learned length-free filler and falls back to rewriting if visible tests fail. Also compares an autoregressive fill-in-the-middle variant.
 - **TIDEmark** — Uses multi-marginal optimal transport to watermark jointly generated token blocks, with author implementations for generation and detection.
 - **StreamDLM** — Decides when to respond with a gate, then denoises text blocks while holding the video context fixed inside each block and refreshing it between blocks.
 - **Diffuse to Compress** — Chooses which symbols to encode in parallel with a diffusion LM used for lossless text compression.

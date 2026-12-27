@@ -8,13 +8,21 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 
 | Paper | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
-| [JoDD](https://arxiv.org/abs/2612.29437) | arXiv 2026 | [Code](https://github.com/yhsure/joint-discrete-diffusion) | [Weights](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [SOUL](https://arxiv.org/abs/2612.40478) | ICLR 2027 (accepted) | [Code](https://github.com/SimeonAllmendinger/soul) | — |
+| [Basil 1B](https://arxiv.org/abs/2612.37545) | arXiv 2026 | [Code](https://github.com/Rhine-AI-Lab/basil) | [Weights](https://huggingface.co/collections/Rhine-AI/basil) |
+| [SpanBench](https://arxiv.org/abs/2612.34167) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [Code](https://github.com/moonshot-s/spanbench) | — |
+| [DP-Diffuse](https://arxiv.org/abs/2612.33609) | arXiv 2026 | [Code](https://github.com/rushil-thareja/dp-diffuse-official) | — |
+| [TriAD](https://arxiv.org/abs/2612.29567) | arXiv 2026 | [Code](https://github.com/GATECH-EIC/TriAD) | [Weights](https://huggingface.co/GaTech-EIC/Qwen3-8B-TriAD) |
+| [JoDD](https://arxiv.org/abs/2612.29437) | ICLR 2027 (accepted) | [Code](https://github.com/yhsure/joint-discrete-diffusion) | [Weights](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [Phase-MoE](https://arxiv.org/abs/2612.27657) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [Code](https://github.com/VanHoann/dllm_project) | — |
+| [Remask to Repair](https://arxiv.org/abs/2612.26721) | arXiv 2026 | [Code](https://github.com/TalOved1/RtR) | — |
 | [TideCache](https://arxiv.org/abs/2612.26137) | AAAI 2027 | [Code](https://github.com/mmjinn/TideCache) | — |
 | [DADR](https://arxiv.org/abs/2612.18366) | arXiv 2026 | [Code](https://github.com/YixiaJack/dadr) | — |
 | [Suppress-Release Decoding](https://arxiv.org/abs/2612.16437) | AAAI 2027 | [Code](https://github.com/Yumo199/Suppress-Release-Decoding) | — |
 | [Token Abstention Training](https://arxiv.org/abs/2612.16095) | arXiv 2026 | [Code](https://github.com/JDevasier/token-abstention-training) | [Weights](https://huggingface.co/anon-2027-tat/iLLaDA-8B-Instruct-TAT) |
 | [FoldBlock](https://arxiv.org/abs/2612.13531) | arXiv 2026 | [Code](https://github.com/Perseus037/FoldBlock) | — |
 | [Rider](https://arxiv.org/abs/2612.07680) | arXiv 2026 | [Code](https://github.com/RISE-X-Lab/Rider) | — |
+| [ReAnchor](https://arxiv.org/abs/2612.07364) | arXiv 2026 | [Code](https://github.com/Fenghaibo-git/ReAnchor) | — |
 | [TIDEmark](https://arxiv.org/abs/2611.39168) | arXiv 2026 | [Code](https://github.com/omerlux/TIDEmark) | — |
 | [Total Correlation](https://arxiv.org/abs/2611.31990) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [Code](https://github.com/DovudAsadov/dllm-total-correlation) | — |
 | [Clover-35B-A3B-Preview](https://arxiv.org/abs/2611.24636) | arXiv 2026 | [Code](https://github.com/DiffuSpace/Clover-35B-A3B-Preview) | [Weights](https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview) |
@@ -103,6 +111,7 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 | [Blockwise SFT](https://arxiv.org/abs/2508.19529) | arXiv 2025 | [Code](https://github.com/Bowen-Sun-0728/Blockwise-SFT) | — |
 | [Dream 7B](https://arxiv.org/abs/2508.15487) | arXiv 2025 | [Code](https://github.com/DreamLM/Dream) | [Weights](https://huggingface.co/Dream-org/Dream-v0-Base-7B) |
 | [MDPO](https://arxiv.org/abs/2508.13148) | arXiv 2025 | [Code](https://github.com/autonomousvision/mdpo) | — |
+| [UNCODE (PC-Sampler)](https://arxiv.org/abs/2508.13021) | [ACL 2026](https://aclanthology.org/2026.acl-long.311/) | [Code](https://github.com/NEUIR/Uncode) | — |
 | [Sparse-dLLM](https://arxiv.org/abs/2508.02558) | arXiv 2025 | [Code](https://github.com/OpenMOSS/Sparse-dLLM) | — |
 | [WINO](https://arxiv.org/abs/2507.18578) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/435cce71b4007699041dfffa4f034079-Abstract-Conference.html) | [Code](https://github.com/Feng-Hong/WINO-DLLM) | — |
 | [wd1](https://arxiv.org/abs/2507.08838) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f381114cf5aba4e45552869863deaaa7-Abstract-Conference.html) | [Code](https://github.com/xiaohangt/wd1) | — |
@@ -142,6 +151,7 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 
 | Paper | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
+| [CDLM-Solver](https://arxiv.org/abs/2612.41338) | arXiv 2026 | [Code](https://github.com/polyadic-research/cdlm_solver) | — |
 | [SC-dLLM](https://arxiv.org/abs/2612.16310) | arXiv 2026 | [Code](https://github.com/xyangzhou/SC-dLLM) | [Weights](https://huggingface.co/xyangzhou/SC-dLLM) |
 | [Open CDLM](https://arxiv.org/abs/2611.27536) | arXiv 2026 | [Code](https://github.com/polyadic-research/open_cdlm) | — |
 | [LLaCO](https://arxiv.org/abs/2610.32604) | arXiv 2026 | [Code](https://github.com/WhenGIX/LLaCO) | [Weights](https://huggingface.co/escapist413/LLaCO-8B) |
@@ -184,6 +194,8 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 
 | Paper | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
+| [One-Step Flow Generalization](https://arxiv.org/abs/2612.31842) | arXiv 2026 | [Code](https://github.com/MananAg007/flm_memorization) | — |
+| [FLUNG 8B](https://arxiv.org/abs/2612.06003) | arXiv 2026 | [Code](https://huggingface.co/black-forest-labs/flung-8b/blob/main/modeling_flung.py) | [Weights](https://huggingface.co/black-forest-labs/flung-8b) |
 | [SwaFlow](https://arxiv.org/abs/2611.38244) | arXiv 2026 | [Code](https://github.com/swallow-llm/swaflow-suite) | [Weights](https://huggingface.co/tokyotech-llm/SwaFlow-3B-EMA) |
 | [Lafa](https://arxiv.org/abs/2610.28559) | arXiv 2026 | [Code](https://github.com/lafa-gh/large-flow-lms) | [Weights](https://huggingface.co/lafa-hf/lafa-0.5B) |
 | [BCT](https://arxiv.org/abs/2610.27641) | arXiv 2026 | [Code](https://github.com/daioba/bct) | [Weights](https://huggingface.co/daisuk30ba/BCT) |
@@ -203,5 +215,6 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 
 | Paper | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
+| [Raster or Random](https://arxiv.org/abs/2612.26031) | arXiv 2026 | [Code](https://github.com/shilianghe007/RasterOrRandom) | — |
 | [dLLMs as Judges](https://arxiv.org/abs/2611.36705) | EACL 2027 (accepted) | [Code](https://github.com/epfl-mints/dllms-as-judges) | — |
 | [Diffusion of Thoughts](https://arxiv.org/abs/2402.07754) | NeurIPS 2024 | [Code](https://github.com/hkunlp/diffusion-of-thoughts) | — |

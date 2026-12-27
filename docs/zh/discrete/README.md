@@ -4,7 +4,7 @@
 
 加噪后的状态是词元编号、掩码或其他离散取值。
 
-[基础理论与目标函数 (15)](#topic-foundations) · [模型家族与预训练 (37)](#topic-models) · [对齐、蒸馏与推理训练 (41)](#topic-training) · [采样与推理系统 (105)](#topic-inference) · [评测与分析 (13)](#topic-evaluation) · [应用 (12)](#topic-applications)
+[基础理论与目标函数 (17)](#topic-foundations) · [模型家族与预训练 (44)](#topic-models) · [对齐、蒸馏与推理训练 (47)](#topic-training) · [采样与推理系统 (115)](#topic-inference) · [评测与分析 (16)](#topic-evaluation) · [应用 (13)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -12,6 +12,8 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Reveal Policies in Diffusion Language Models](https://arxiv.org/abs/2612.37904) | arXiv 2026 | — |
+| [Rethinking Tokenization for Discrete Diffusion Language Models](https://arxiv.org/abs/2612.33198) | arXiv 2026 | — |
 | [Finite-Round Theory of Discrete Diffusion: Dependency Depth and Space-Time Information Bounds](https://arxiv.org/abs/2612.09773) | AAAI 2027 | — |
 | [A Minimal Masked Diffusion Language Model as an Associative Memory](https://arxiv.org/abs/2611.36479) | arXiv 2026 | — |
 | [SemanticDLM+: Improving Diffusion LLMs through Bias-variance Trade-off in Transition Kernel Design](https://arxiv.org/abs/2606.15327) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149281) | — |
@@ -31,6 +33,8 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Reveal Policies** — 刻画在条件分布不相容时，同一掩码词元预测如何因揭示策略不同而产生不同答案分布，并在模型评估预算下优化最终效用。
+- **Rethinking Tokenization** — 按相互作用阶数分解并行采样的因子化误差，指出等长度无损分词仍可能具有不同条件依赖，并比较 BPE、WordPiece、Unigram 与 WPMI 合并策略。
 - **Finite-Round Theory of Discrete Diffusion** — 将连续时间跨度与顺序去噪轮数分开，分析分层依赖及局部采样器跨图割传递信息的限制。
 - **Associative Memory** — 以单层去噪器和二进制训练序列分析：给定部分可见词元时，掩码扩散何时会像联想记忆一样取回训练样本。
 - **SemDLM+** — 研究语义邻域转移核，并引入全局转移与采样惩罚以保持多样性。
@@ -55,6 +59,13 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training](https://arxiv.org/abs/2612.37545) | arXiv 2026 | [代码](https://github.com/Rhine-AI-Lab/basil) · [权重](https://huggingface.co/collections/Rhine-AI/basil) |
+| [DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone](https://arxiv.org/abs/2612.36106) | arXiv 2026 | — |
+| [SelfBlock: Self-Block Diffusion for Sequence Modeling](https://arxiv.org/abs/2612.36030) | arXiv 2026 | — |
+| [HALO: Hybrid Attention-Linear Block Diffusion Language Models](https://arxiv.org/abs/2612.33231) | arXiv 2026 | — |
+| [DiffAR: Intra-Block Autoregressive Decoding for Efficient Diffusion Language Models](https://arxiv.org/abs/2612.30417) | arXiv 2026 | — |
+| [TriAD: A Tri-Mode Autoregressive-Diffusion Language Model](https://arxiv.org/abs/2612.29567) | arXiv 2026 | [代码](https://github.com/GATECH-EIC/TriAD) · [权重](https://huggingface.co/GaTech-EIC/Qwen3-8B-TriAD) |
+| [Don't Restart the Loop: Carrying State in Looped Diffusion Language Models](https://arxiv.org/abs/2612.24815) | arXiv 2026 | — |
 | [Solving One Problem with Another: Linear-Cost Diffusion for Long-Context Language Modeling](https://arxiv.org/abs/2612.05460) | arXiv 2026 | — |
 | [Clover-35B-A3B-Preview Technical Report](https://arxiv.org/abs/2611.24636) | arXiv 2026 | [代码](https://github.com/DiffuSpace/Clover-35B-A3B-Preview) · [权重](https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview) |
 | [Zarya: A Hybrid Autoregressive--Masked Diffusion Language Model with Flexible Training and Dual-Mode Inference](https://arxiv.org/abs/2609.19868) | arXiv 2026 | [代码](https://github.com/ai-forever/zarya) · [权重](https://huggingface.co/ai-forever/Zarya-1.7B) |
@@ -96,6 +107,13 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Basil 1B** — 每个 32 词元块从均匀类别噪声开始，单次前向内部重复执行五层共享核心。模型从头训练，公开代码涵盖训练与推理，基础版及 TSD 版均有实际权重。
+- **DiffuMamba-H-8B** — 从头训练块掩码语言模型，采用 26 层双向 Mamba-2 与 6 层注意力。多数层保留定长递归状态，互补掩码视图与干净上下文在一次前向中监督所有块。
+- **SelfBlock** — 对临近块使用分段局部干净上下文编码器，对远端分段则跨读取层共享去噪器末层 KV。训练由掩码参考文本构造远端缓存，采样复用每块最终揭示之前的状态。
+- **HALO** — 通过分解式双向 DeltaNet 更新和独立的前步预测记忆，把注意力与 Gated DeltaNet 混合骨干适配为块掩码模型，并保留紧凑前缀状态。
+- **DiffAR** — 双向编码掩码块，再由因果解码器逐词元生成，双流目标兼顾去噪与精确 next-token 监督。词元刷新和块刷新共享权重；输出并非完全并行。
+- **TriAD** — 在冻结 AR 模型中增加可切换低秩适配器及独立归一化参数，用于离散块去噪或自推测解码，保持 AR 校验不变。公开的是适配器及归一化、嵌入和输出头，不是新主干的完整权重。
+- **Carrying State in Looped DLMs** — 区分去噪器调用内部循环深度与掩码词元去噪轨迹。跨去噪步传递隐藏状态、预测或末轮循环状态，而非仅保留更新后的离散画布。
 - **LaLanD** — 将吸收掩码扩散与各自独立的正、反向 RWKV-7 结合，每轮都对更新后的离散词元序列做预测。
 - **Clover-35B-A3B-Preview** — 将门控 Delta 网络用于块扩散，用循环记忆读取历史，用双向注意力处理当前块。
 - **Zarya** — 在同一网络中融合自回归与掩码扩散训练，支持两种解码方式。
@@ -142,13 +160,17 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
-| [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437) | arXiv 2026 | [代码](https://github.com/yhsure/joint-discrete-diffusion) · [权重](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [Flexible Reveal-Orders for Reinforcement Learning of Masked Diffusion Language Models](https://arxiv.org/abs/2612.35007) | arXiv 2026 | — |
+| [REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches](https://arxiv.org/abs/2612.34146) | ICLR 2027 (accepted) | — |
+| [Student Anchoring for Few-Step Distillation of Unified Masked Diffusion Models](https://arxiv.org/abs/2612.32009) | arXiv 2026 | — |
+| [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437) | ICLR 2027 (accepted) | [代码](https://github.com/yhsure/joint-discrete-diffusion) · [权重](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [Focused Diffusion: Improving Diffusion Vision-Language Models through Modality-Aware Masking](https://arxiv.org/abs/2612.27166) | arXiv 2026 | — |
 | [Fast Block Diffusion Training via Multi-Mask Context Sharing](https://arxiv.org/abs/2612.26899) | arXiv 2026 | — |
 | [Teaching Masked Diffusion Language Models to Say Nothing](https://arxiv.org/abs/2612.16095) | arXiv 2026 | [代码](https://github.com/JDevasier/token-abstention-training) · [权重](https://huggingface.co/anon-2027-tat/iLLaDA-8B-Instruct-TAT) |
 | [The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse](https://arxiv.org/abs/2612.13531) | arXiv 2026 | [代码](https://github.com/Perseus037/FoldBlock) |
 | [cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding](https://arxiv.org/abs/2612.11346) | arXiv 2026 | — |
 | [The Canvas Reads the Tail: Diagnosing and Fixing Stopping in Masked-Diffusion VLMs for Table-to-LaTeX](https://arxiv.org/abs/2612.08794) | arXiv 2026 | — |
-| [Autoregressive-to-Block-Diffusion Transfer Needs Its Anchor](https://arxiv.org/abs/2612.07364) | arXiv 2026 | — |
+| [Autoregressive-to-Block-Diffusion Transfer Needs Its Anchor](https://arxiv.org/abs/2612.07364) | arXiv 2026 | [代码](https://github.com/Fenghaibo-git/ReAnchor) |
 | [Distilling Language Knowledge Across Generative Processes](https://arxiv.org/abs/2612.03006) | arXiv 2026 | — |
 | [Looking Back to Forget: Self-Anchored Unlearning Along the Generation Trajectory of Diffusion Language Models](https://arxiv.org/abs/2612.02055) | arXiv 2026 | — |
 | [Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models](https://arxiv.org/abs/2611.39463) | arXiv 2026 | — |
@@ -156,6 +178,7 @@
 | [Rethinking Knowledge Distillation for Diffusion Language Models](https://arxiv.org/abs/2611.33670) | arXiv 2026 | — |
 | [TAP: Policy Interfaces for Diffusion Language Models](https://arxiv.org/abs/2611.30406) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2623/) | — |
 | [ReMaRL: Learning to Unmask and Remask in Frozen Diffusion Language Models](https://arxiv.org/abs/2611.22576) | arXiv 2026 | [代码](https://github.com/EgorShibaev/remarl) |
+| [Temporal Self-Distillation: Faster Inference in Discrete Diffusion Language Models](https://arxiv.org/abs/2609.15177) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | — |
 | [OPTD: On-Policy Transition Distillation with Consistency-Guided Adaptive Compression for Few-Step Diffusion Language Models](https://arxiv.org/abs/2608.02942) | AAAI 2027 | — |
 | [Trace-Based On-Policy Distillation for Masked Diffusion Language Models](https://arxiv.org/abs/2607.16872) | arXiv 2026 | — |
 | [Mask-Aware Policy Gradients for Diffusion Language Models](https://arxiv.org/abs/2607.15200) | COLM 2026 | [代码](https://github.com/Haran71/mask-aware-policy-gradients) |
@@ -169,6 +192,7 @@
 | [TRIMS: Trajectory-Ranked Instruction Masked Supervision for Diffusion Language Models](https://arxiv.org/abs/2604.00666) | arXiv 2026 | — |
 | [Reinforcement Learning for Diffusion LLMs with Entropy-Guided Step Selection and Stepwise Advantages](https://arxiv.org/abs/2603.12554) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/154650) | [代码](https://github.com/vishnutez/egspo-dllm-rl) · [权重](https://huggingface.co/fatemehdoudi97/egspo-llada-8b) |
 | [Scaling Beyond Masked Diffusion Language Models](https://arxiv.org/abs/2602.15014) | [ICML 2026](https://proceedings.mlr.press/v306/sahoo26a.html) | [代码](https://github.com/s-sahoo/scaling-dllms) |
+| [Loop-Distill: Refining Information Flow in Diffusion Language Models](https://www.preprints.org/manuscript/202612.2527) | Preprints.org (preprint) 2026 | — |
 | [Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective](https://arxiv.org/abs/2512.03759) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0907335ecf28faf15be54485dbcbe70e-Abstract-Conference.html) | [代码](https://github.com/ML-GSAI/ESPO) · [权重](https://huggingface.co/GSAI-ML/ESPO-MATH) |
 | [SPG: Sandwiched Policy Gradient for Masked Diffusion Language Models](https://arxiv.org/abs/2510.09541) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/2a2de7a4dcda5c6aac2db8cd771e6a47-Abstract-Conference.html) | [代码](https://github.com/facebookresearch/SPG) |
 | [Enhancing Reasoning for Diffusion LLMs via Distribution Matching Policy Optimization](https://arxiv.org/abs/2510.08233) | [ICML 2026](https://proceedings.mlr.press/v306/zhu26o.html) | [代码](https://github.com/yuchen-zhu-zyc/DMPO) |
@@ -187,13 +211,17 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Flexible Reveal-Orders** — 把掩码序列精确对数似然梯度视为揭示顺序后验上的平均，以置信度分布在均匀顺序与单条轨迹的代理目标间插值，用于强化学习。
+- **REPRISE** — 用稠密教师蒸馏采用稀疏注意力和 KV 复用的掩码扩散学生。选择性回放只重建所选后续块损失依赖的缓存计算，推理分别调度提示与生成缓存刷新。
+- **Student Anchoring** — 统一掩码图文模型少步蒸馏中，用随学生演化的轻量统计估计器替代独立全参数辅助模型，并分析跨任务迁移。
 - **JoDD** — 给冻结的扩散主干加上低秩线性链条件随机场头，对缺失的离散词元联合采样。用一次揭示所有缺失位置的目标训练该头；作者公开训练和采样代码，另有头部检查点，并非新的主干权重。
+- **Focused Diffusion** — 用自回归教师估计词元的多模态重要性，提高相应目标的掩码概率；验证离散块扩散 VLM 转换及专用任务微调。
 - **Multi-Mask Training** — 在一次稀疏注意力前向中，让同一离散词元序列的多个独立掩码副本共享干净上下文。副本之间不可互相注意；以每个上下文见到更多掩码，换取较少的不同序列。
 - **Token Abstention Training** — 让掩码模型在不用填写的位置输出空词元，从而不改变画布长度也能填充稀疏模板。
 - **FoldBlock** — 分析关联事实跨块后出现的反向推断失败。微调用单流反向视图，推理时保留原分块因果解码器和前缀缓存。
 - **cd1 / ELPO** — 因果扩散每次连续提交一段词元，不跳过左侧未定位置；在同一解码策略下使用精确轨迹似然进行强化学习。
 - **Canvas-Decoupled Tail** — 发现掩码画布的长度会偏置 LLaDA-V 表格转 LaTeX 的停止位置；用随机化训练填充长度来纠正，不改解码器。
-- **ReAnchor** — 把自回归检查点迁移到分块扩散时，保留首块中一个只关注自身的锚点。
+- **ReAnchor** — 把自回归检查点迁移到分块扩散时，保留首块中一个只关注自身的锚点。作者实现包含复现实验与评测脚本。
 - **CrossDLM** — 对学生补全的候选序列用因果教师评分，给可见掩码两侧上下文的学生提供训练信号。
 - **SATU** — 用冻结模型在轨迹前段、掩码更多时的预测作为遗忘训练目标，在 LLaDA 和 Dream 上验证。
 - **Sampler Drift** — 把独立并行提交带来的分布偏移和拟合自生成语料的误差分开衡量；多轮自蒸馏会改变结束词元的位置。
@@ -201,6 +229,7 @@
 - **Rethinking dLM Distillation** — 先用教师样本做离策略训练，再沿学生自身轨迹蒸馏，用教师置信度调整权重，并约束蒸馏目标的变化。
 - **TAP-DiLM** — 在回答文本逐步去噪时，让带类型的策略槽或独立预测头决定回答、等待还是澄清，并对比这些接口。
 - **ReMaRL** — 冻结语言模型，用最终答案奖励训练轻量策略选择揭示、保留或重新掩码的位置。
+- **TSD** — 沿学生采样的离散去噪轨迹，将早期预测蒸馏到同一模型提交词元时的分布，用于提升激进并行解码。
 - **OPTD** — 从学生轨迹采集掩码状态，把不改变教师续跑结果的最长一段未来动作压缩成一个学生步。v2 分开报告前向次数减少与多次训练平均准确率小幅下降。
 - **Trace-based on-policy distillation** — 沿学生自身的去噪轨迹对齐教师预测，用反向 KL 散度做蒸馏。
 - **Mask-aware policy gradients** — 分别对选择词元值和选择掩码位置这两种决策计算策略梯度。
@@ -214,6 +243,7 @@
 - **TRIMS** — 借助自回归教师排列词元揭示顺序，为掩码监督微调提供轨迹信号。
 - **EGSPO** — 根据熵选择参与策略更新的去噪步，用一步去噪估计中间优势。
 - **Scaling beyond masks** — 在统一的语言模型扩展实验中比较掩码、均匀替换及其插值噪声。
+- **Loop-Distill** — 只在训练时用停止梯度的教师循环复用块掩码学生的部分浅层，精炼掩码表示并将其蒸馏回推理时的单遍结构。
 - **ESPO** — 把完整序列视作一个动作，用证据下界近似其似然。
 - **SPG** — 在掩码扩散的策略优化中同时利用序列对数似然的上下界。
 - **DMPO** — 用加权交叉熵让策略拟合经奖励重加权的目标分布。
@@ -235,7 +265,7 @@
 
 ## 采样与推理系统
 
-[并行揭示与词元顺序 (29)](#sampling-order) · [缓存、稀疏注意力与部署 (26)](#sampling-cache) · [重新掩码与纠错 (11)](#sampling-edit) · [块大小、输出长度与停止条件 (13)](#sampling-length) · [推测解码与轨迹搜索 (18)](#sampling-search) · [蒸馏与少步采样 (5)](#sampling-fewstep) · [其他采样方法 (3)](#sampling-other)
+[并行揭示与词元顺序 (33)](#sampling-order) · [缓存、稀疏注意力与部署 (28)](#sampling-cache) · [重新掩码与纠错 (13)](#sampling-edit) · [块大小、输出长度与停止条件 (13)](#sampling-length) · [推测解码与轨迹搜索 (18)](#sampling-search) · [蒸馏与少步采样 (5)](#sampling-fewstep) · [其他采样方法 (5)](#sampling-other)
 
 <a id="sampling-order"></a>
 
@@ -243,6 +273,8 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [DP-Diffuse: Differentially Private Inference for Masked Diffusion Language Models](https://arxiv.org/abs/2612.33609) | arXiv 2026 | [代码](https://github.com/rushil-thareja/dp-diffuse-official) |
+| [Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models](https://arxiv.org/abs/2612.30508) | ICLR 2027 (accepted) | — |
 | [DADR: Dependence-Aware Drafting and Revision for Sampling Text from Masked Diffusion Language Models](https://arxiv.org/abs/2612.18366) | arXiv 2026 | [代码](https://github.com/YixiaJack/dadr) |
 | [From Coupling to Adaptation: Proxy Guided Test-Time Decoding for Masked Diffusion Language Models](https://arxiv.org/abs/2612.14222) | arXiv 2026 | — |
 | [RIPPLE: Exploiting Token Stability Propagation for Efficient Diffusion LLM Decoding](https://arxiv.org/abs/2612.09434) | arXiv 2026 | — |
@@ -261,6 +293,7 @@
 | [FourierSampler: Unlocking Non-Autoregressive Potential in Diffusion Language Models via Frequency-Guided Generation](https://arxiv.org/abs/2601.23182) | [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1851/) | — |
 | [Rethinking Diffusion Decoding via Structural Commitment](https://neurips.cc/virtual/2026/poster/151740) | NeurIPS 2026 | — |
 | [LUGS: Latent-aware Guidance for Efficient Unmasking in Diffusion Large Language Models](https://icml.cc/virtual/2026/poster/61065) | [ICML 2026](https://proceedings.mlr.press/v306/shan26a.html) | — |
+| [ConGO: Consistency-guided Optimization for Parallel Decoding in Discrete Diffusion Models](https://research.ibm.com/publications/congo-consistency-guided-optimization-for-parallel-decoding-in-discrete-diffusion-models) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | — |
 | [Learning Unmasking Policies for Diffusion Language Models](https://arxiv.org/abs/2512.09106) | [ICML 2026](https://proceedings.mlr.press/v306/jazbec26a.html) | — |
 | [From Bits to Rounds: Parallel Decoding with Exploration for Diffusion Language Models](https://arxiv.org/abs/2511.21103) | [ICML 2026](https://proceedings.mlr.press/v306/fu26h.html) | — |
 | [Accelerating Diffusion LLM Inference via Local Determinism Propagation](https://arxiv.org/abs/2510.07081) | arXiv 2025 | [代码](https://github.com/friedrichor/LocalLeap) |
@@ -269,6 +302,7 @@
 | [DiffuTester: Accelerating Unit Test Generation for Diffusion LLMs via Mining Structural Pattern](https://arxiv.org/abs/2509.24975) | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1046/) | [代码](https://github.com/THU-Agent/DiffuTester) |
 | [Enabling Approximate Joint Sampling in Diffusion LMs](https://arxiv.org/abs/2509.22738) | [NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149410) | — |
 | [Reward-Weighted Sampling: Enhancing Non-Autoregressive Characteristics in Masked Diffusion LLMs](https://arxiv.org/abs/2509.00707) | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1754/) | — |
+| [Empirical Analysis of Decoding Biases in Masked Diffusion Models](https://arxiv.org/abs/2508.13021) | [ACL 2026](https://aclanthology.org/2026.acl-long.311/) | [代码](https://github.com/NEUIR/Uncode) |
 | [Accelerating Diffusion Large Language Models with SlowFast Sampling: The Three Golden Principles](https://arxiv.org/abs/2506.10848) | [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/08487598819cba9feca884ef0d442950-Abstract-Conference.html) | [代码](https://github.com/LiangrunFlora/Slow-Fast-Sampling) |
 | [Accelerating Diffusion LLMs via Adaptive Parallel Decoding](https://arxiv.org/abs/2506.00413) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4c7d31b2da05a17f15101db5b37a1e24-Abstract-Conference.html) | [代码](https://github.com/danielmisrael/apd) |
 | [Accelerated Sampling from Masked Diffusion Models via Entropy Bounded Unmasking](https://arxiv.org/abs/2505.24857) | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/510e22f4a2da5212a64f1591736e2eaf-Abstract-Conference.html) | — |
@@ -276,6 +310,8 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **DP-Diffuse** — 对每步提交的离散词元取值与位置选择分别进行差分隐私处理，并对发布的去噪轨迹进行组合记账。代码实现采样与隐私记账。
+- **OSE** — 用 Plackett–Luce 策略扰动揭示排名，保持默认词元采样，汇总不同路径的答案；另在 RL rollout 中评估顺序探索。
 - **DADR** — 用拟合的两两依赖代价选择同一轮提交的掩码位置，再对间隔分组的离散词元重新采样。公开实现含解码与评测；主要收益来自开放式采样，不适用于文中的贪心数学推理对比。
 - **Proxy-Guided Test-Time Decoding** — 区分揭示位置的选择误差与词元取值的预测误差，用解码早期可观测的指标调整去掩码调度。
 - **RIPPLE** — 当一个词元的预测连续几轮趋稳时，让附近位置（包括当前块之外）进入可提前解码的候选。
@@ -294,6 +330,7 @@
 - **FourierSampler** — 从隐状态的频域结构提取局部和全局信息，用于引导采样。
 - **SCCE** — 按依赖关系扩展候选词元集合，在接近闭合时成组确定词元。
 - **LUGS** — 用模型隐状态引导搜索，决定下一步揭示哪些掩码位置。
+- **ConGO** — 利用候选词元位置和值间的兼容性，把并行提交选择建模为两两优化问题。IBM 公开摘要报告函数评估次数，而非实际延迟。
 - **Learned unmasking policies** — 用强化学习训练决定下一步揭示哪些掩码位置的策略。
 - **Explore-Then-Exploit** — 从信息论角度分析并行解码轮数，并据此设定先探索后利用的采样策略。
 - **LocalLeap** — 从高置信锚点向邻近位置扩展，依据预测一致性随距离衰减的规律决定并行范围。
@@ -302,6 +339,7 @@
 - **DiffuTester** — 利用同一方法的多个单元测试共有的语法树结构，并行解码对应词元。
 - **ADJUST** — 近似联合采样，以处理同一步并行揭示的多个位置之间的依赖。
 - **RWS** — 用外部奖励模型引导词元选择和去掩码顺序。
+- **UNCODE (PC-Sampler)** — 用位置轨迹与词元信息量先验校准基于不确定性的揭示顺序，不重新训练。作者实现包含 LLaDA 和 Dream 解码及评测；由 @passionate11 在 PR #1 提议收录。
 - **SlowFast Sampling** — 根据各位置预测的确定性和跨步稳定性，在探索与快速解码之间切换。
 - **APD** — 在扩散语言模型的每一步动态选择同时采样的词元数。
 - **EB-Sampler** — 按熵界和目标误差容限决定一次前向传播揭示多少词元。
@@ -314,6 +352,8 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Exploiting Token-Expert Affinity for Efficient Distributed DLM-MoE Inference](https://arxiv.org/abs/2612.34507) | arXiv 2026 | — |
+| [Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models](https://arxiv.org/abs/2612.27657) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [代码](https://github.com/VanHoann/dllm_project) |
 | [TideCache: Training-free KV Caching for Insertion-Deletion Editing in Diffusion Language Models](https://arxiv.org/abs/2612.26137) | AAAI 2027 | [代码](https://github.com/mmjinn/TideCache) |
 | [ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models](https://arxiv.org/abs/2612.21600) | arXiv 2026 | — |
 | [Remember, but Drop the Clocks: Training-Free Denoising Residuals for Multimodal Diffusion Language Models](https://arxiv.org/abs/2612.11920) | arXiv 2026 | — |
@@ -344,6 +384,8 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Token–Expert Affinity** — 利用词元路由相关性与专家共同激活关系，协调块扩散 MoE 的分布式专家放置、词元分配及运行时调整。
+- **Phase-MoE** — 在块去噪中根据掩码数限制可用专家，并对相近去噪阶段的请求合批以复用专家。预填充阶段路由不受此限制。
 - **TideCache** — 插入或删除离散词元导致位置移动时，把缓存键旋转到新位置，并刷新已经过时的内容表征。公开实现提供 DreamOn 推理，沿用已有主干权重。
 - **ChronoServe** — 将提示块与去噪块合批，并在 GPU 内利用预分配的 KV 页切换块。主机在请求到达或完成时重新调度；优化的是服务吞吐，不改变离散词元状态或采样规则。
 - **Denoising Residuals** — 将注意力激活传到下一去噪步，先分别去除掩码和已提交词元的进度信号；跨步复用的是激活，去噪词元状态仍是离散的。
@@ -379,6 +421,8 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference](https://arxiv.org/abs/2612.39913) | arXiv 2026 | — |
+| [When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?](https://arxiv.org/abs/2612.37294) | arXiv 2026 | — |
 | [Closing Performance Gap for Diffusion Language Models under Low Inference Budgets](https://arxiv.org/abs/2611.25763) | arXiv 2026 | — |
 | [Learning When Diffusion Language Models Should Regenerate](https://arxiv.org/abs/2611.17320) | arXiv 2026 | [代码](https://github.com/minhaeoh/DiVR) |
 | [When Should Diffusion Language Models Reconsider Their Commitments?](https://arxiv.org/abs/2611.11551) | arXiv 2026 | — |
@@ -394,6 +438,8 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **BReSC** — 用坐标级细致平衡约束词元重掩码转移，并通过陈旧性代理控制并行更新。理论偏差分析建立在理想化假设下。
+- **Blocking a Copy** — 分析错误代码重掩码后被原样复制的原因，推导抑制选定位置原词元的阈值，并在明确前向预算下比较局部修补与完整重试。
 - **CaRR** — 利用可编辑扩散模型已有的前向步骤重新掩码部分修改，并从历史候选中恢复词元。
 - **DiVR** — 根据轨迹最终正确性训练验证器，让它决定何时重生成块以及保留哪个候选。
 - **PURL** — 联合学习要修改的可见位置、要揭示的掩码位置和对应词元取值。
@@ -525,6 +571,8 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs](https://arxiv.org/abs/2612.40315) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | — |
+| [Two-Stage Hidden-State Safety Monitoring for Masked Diffusion Language Models](https://arxiv.org/abs/2612.28745) | arXiv 2026 | — |
 | [CommitQuant: Commitment-Aware Quantization for Multimodal Diffusion Language Models](https://arxiv.org/abs/2611.35760) | arXiv 2026 | — |
 | [On the Importance of Hidden-State Refinement in Masked Diffusion Language Models](https://arxiv.org/abs/2611.32416) | arXiv 2026 | — |
 | [Quantizing Diffusion LLMs under Parallel Decoding: Commitment Risk and the Parallelism Tax](https://arxiv.org/abs/2611.30587) | arXiv 2026 | — |
@@ -532,6 +580,8 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **GLUQuant** — 依据 DiffusionGemma 专家 gate/up 的共享激活子空间与各专家独立 down 投影分配量化位宽。调整的是模型权重量化，并非离散去噪状态。
+- **Two-Stage Safety Monitor** — 用初始掩码画布的隐状态探针与完成后画布的第二阶段探针进行安全监测；第二阶段额外一次前向，并非实际延迟测量。
 - **CommitQuant** — 校准多模态模型的量化时，优先保持全精度模型提交的位置与词元值，而不只比较特征误差。
 - **CSRR** — 在相邻去噪步之间传递停止梯度的末层特征，同时保留离散的掩码词元更新。
 - **DECAL** — 在带缓存的置信度阈值采样下研究 W4A4：量化会改变被迫提交的词元，也可能在首选词元不变时增加前向次数。
@@ -544,6 +594,9 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Does the Denoising Trajectory Reveal the Source of Uncertainty in Diffusion Language Models?](https://arxiv.org/abs/2612.40478) | ICLR 2027 (accepted) | [代码](https://github.com/SimeonAllmendinger/soul) |
+| [SpanBench: When Does Bidirectional Generation Help? Masked Diffusion for Multi-Span Infilling and Local Editing](https://arxiv.org/abs/2612.34167) | [NeurIPS 2026 DiffuLM Workshop](https://7amin.github.io/diffulm-neurips2026/papers.html) | [代码](https://github.com/moonshot-s/spanbench) |
+| [When One Sequence Stops: Stopping Semantics and Batched Expert Computation in Diffusion Language Model Serving](https://arxiv.org/abs/2612.29041) | arXiv 2026 | — |
 | [Hallucination Detection in Diffusion Language Models via Sparse Token Informativeness](https://arxiv.org/abs/2612.28946) | arXiv 2026 | — |
 | [Where, When, and How to Steer Diffusion Language Models](https://arxiv.org/abs/2612.11158) | arXiv 2026 | — |
 | [Separating Rate from Signal in Per-Token Masking Schedules in Diffusion Language Models](https://arxiv.org/abs/2612.07723) | NeurIPS 2026 PriGM Workshop | — |
@@ -561,6 +614,9 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **SOUL** — 考察离散掩码画布中位置与去噪步的不确定性信号能否区分意图歧义、知识缺失等来源。公开基准及轨迹分析代码。
+- **SpanBench** — 用控制长度提示及代码编辑任务，比较 Dream-Coder 多段离散掩码填充与其自回归初始化模型，区分共享名称填充和开放编辑的适用性。公开代码用于评测。
+- **Stopping Semantics** — 研究 MoE 去噪批处理时冻结已完成样本如何改变其他请求的输出。区分原始词元停止行为与任务平均准确率，并对比固定批次和单样本解码。
 - **Sparse Token Informativeness** — 利用后期掩码区的熵，以及某些词元提交后其余掩码位置的不确定性变化，从单次去噪中检测幻觉，不另训练检测器。
 - **Diffusion Activation Steering** — 在匹配设置下对比提示、已提交和掩码位置的激活干预，将干预位置、时机和强度分开分析。
 - **Per-Token Masking Schedule Controls** — 用匹配的掩码调度区分平均掩码率、权重离散程度和给具体词元分配权重三种因素。
@@ -583,6 +639,7 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models](https://arxiv.org/abs/2612.26721) | arXiv 2026 | [代码](https://github.com/TalOved1/RtR) |
 | [TIDEmark: Joint Token Watermarking for Diffusion Language Models via Multi-Marginal Optimal Transport](https://arxiv.org/abs/2611.39168) | arXiv 2026 | [代码](https://github.com/omerlux/TIDEmark) |
 | [StreamDLM: Streaming Video Understanding with Diffusion Large Language Model](https://arxiv.org/abs/2611.38688) | arXiv 2026 | — |
 | [Diffuse to Compress: Leveraging Diffusion LMs for Lossless Compression](https://arxiv.org/abs/2608.11249) | arXiv 2026 | — |
@@ -599,6 +656,7 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Remask to Repair** — 用掩码重建定位可疑代码行，由学习的长度不限补全器局部修改，未通过可见测试时才回退至重写；另比较 AR 中间填充变体。
 - **TIDEmark** — 用多边缘最优传输给并行生成的词元块联合添加水印，作者发布了生成与检测实现。
 - **StreamDLM** — 先用门控决定是否回答，再用块扩散生成文本；视频上下文在块内固定、块间刷新。
 - **Diffuse to Compress** — 用扩散语言模型选择可并行编码的符号，并评估无损文本压缩。

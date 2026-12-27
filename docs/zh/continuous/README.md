@@ -4,7 +4,7 @@
 
 在词嵌入、单纯形上的连续表示或编码器潜空间中对实数向量去噪。
 
-[基础理论与目标函数 (14)](#topic-foundations) · [模型家族与预训练 (18)](#topic-models) · [对齐、蒸馏与推理训练 (6)](#topic-training) · [采样与推理系统 (6)](#topic-inference) · [评测与分析 (5)](#topic-evaluation) · [应用 (6)](#topic-applications)
+[基础理论与目标函数 (14)](#topic-foundations) · [模型家族与预训练 (19)](#topic-models) · [对齐、蒸馏与推理训练 (6)](#topic-training) · [采样与推理系统 (7)](#topic-inference) · [评测与分析 (5)](#topic-evaluation) · [应用 (6)](#topic-applications)
 
 <a id="topic-foundations"></a>
 
@@ -53,10 +53,11 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks](https://arxiv.org/abs/2612.40371) | arXiv 2026 | — |
 | [Into the Continuum: Efficient Semi-Continuous Diffusion LLMs](https://arxiv.org/abs/2612.16310) | arXiv 2026 | [代码](https://github.com/xyangzhou/SC-dLLM) · [权重](https://huggingface.co/xyangzhou/SC-dLLM) |
 | [LLaCO: Continuous Diffusion for Large Language Models with Competition-Aware Semantic Scheduling](https://arxiv.org/abs/2610.32604) | arXiv 2026 | [代码](https://github.com/WhenGIX/LLaCO) · [权重](https://huggingface.co/escapist413/LLaCO-8B) |
 | [Cola2: Co-Adaptive Hierarchical Language Modeling with Continuous Semantic Compression and Balanced Discrete Generation](https://arxiv.org/abs/2610.31305) | arXiv 2026 | — |
-| [Denoising Blocks, Not Tokens: Efficient Compressed Continuous Diffusion with Branching Token Realization](https://arxiv.org/abs/2610.09311) | arXiv 2026 | — |
+| [Denoising Blocks, Not Tokens: Efficient Compressed Continuous Diffusion with Branching Token Realization](https://arxiv.org/abs/2610.09311) | ICLR 2027 (accepted) | — |
 | [Denoising Hierarchical Representations: Joint Continuous Diffusion for Language Modeling](https://arxiv.org/abs/2610.08738) | arXiv 2026 | [代码](https://github.com/matol-16/HCDLM) · [权重](https://huggingface.co/matol-16/hcdlm) |
 | [Large Language Continuous Diffusion Models](https://arxiv.org/abs/2610.02665) | arXiv 2026 | [代码](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B/blob/main/modeling_nemotron_labs_sigma.py) · [权重](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B) |
 | [AURORA-LM: Autoencoding Unified Representation for Continuous-Latent Diffusion Language Modeling](https://arxiv.org/abs/2608.02602) | arXiv 2026 | [代码](https://github.com/fyv587/AURORA-LM) · [权重](https://huggingface.co/fyv587/aurora-gpt2-owt) |
@@ -75,6 +76,7 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **Flow MoT / IAC** — 在 Qwen3-0.6B 上适配因果前缀编码器与独立块去噪器，去噪状态为高斯加噪的连续词元嵌入。IAC 按置信度提交前部词元，不需另做 AR 校验；另评估推测式验证。
 - **SC-dLLM** — 把自回归检查点改造成分块生成：每块从掩码开始，未定位置跨步保留随机连续嵌入，高置信度预测则提交为离散词元。公开实现包含训练和推理。
 - **LLaCO** — 测量噪声使最近词元发生变化的时点，利用候选词元的竞争关系设计噪声日程。
 - **Cola2** — 学习可变长度语义片段，平衡连续压缩表示的生成与离散文本重建。
@@ -127,6 +129,7 @@
 
 | 论文 | 发表渠道 | 资源 |
 | :--- | :--- | :--- |
+| [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](https://arxiv.org/abs/2612.41338) | arXiv 2026 | [代码](https://github.com/polyadic-research/cdlm_solver) |
 | [A Step in the Right Place: Understanding and Optimizing Timestep Placement in Continuous Diffusion Language Models](https://arxiv.org/abs/2610.15527) | arXiv 2026 | — |
 | [FastDiSS: Few-step Match Many-step Diffusion Language Model on Sequence-to-Sequence Generation](https://arxiv.org/abs/2604.05551) | [Findings of ACL 2026](https://aclanthology.org/2026.findings-acl.870/) | — |
 | [DLM-One: Diffusion Language Models for One-Step Sequence Generation](https://arxiv.org/abs/2506.00290) | arXiv 2025 | — |
@@ -137,6 +140,7 @@
 <details>
 <summary>逐篇导读</summary>
 
+- **CDLM-Solver** — 外推连续去噪模型预测的变化，增强位置之间的反馈，并把评估集中在词元相互影响较强的噪声区间。沿用预训练权重，公开代码实现采样。
 - **StepTune** — 在总步数固定时选择去噪器的调用时刻，比较不同时间网格的生成质量。
 - **FastDiSS** — 训练时扰动自条件输入，模拟少步采样产生的误差，提高条件生成的稳定性。
 - **DLM-One** — 在词嵌入或单纯形空间做分数蒸馏，把多步教师压缩为单步序列生成器。
