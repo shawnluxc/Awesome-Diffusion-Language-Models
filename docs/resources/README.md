@@ -8,6 +8,9 @@ Each link belongs to the paper or an explicitly identified release. Sampler-only
 
 | Paper | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
+| [JoDD](https://arxiv.org/abs/2612.29437) | arXiv 2026 | [Code](https://github.com/yhsure/joint-discrete-diffusion) | [Weights](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) |
+| [TideCache](https://arxiv.org/abs/2612.26137) | AAAI 2027 | [Code](https://github.com/mmjinn/TideCache) | — |
+| [DADR](https://arxiv.org/abs/2612.18366) | arXiv 2026 | [Code](https://github.com/YixiaJack/dadr) | — |
 | [Suppress-Release Decoding](https://arxiv.org/abs/2612.16437) | AAAI 2027 | [Code](https://github.com/Yumo199/Suppress-Release-Decoding) | — |
 | [Token Abstention Training](https://arxiv.org/abs/2612.16095) | arXiv 2026 | [Code](https://github.com/JDevasier/token-abstention-training) | [Weights](https://huggingface.co/anon-2027-tat/iLLaDA-8B-Instruct-TAT) |
 | [FoldBlock](https://arxiv.org/abs/2612.13531) | arXiv 2026 | [Code](https://github.com/Perseus037/FoldBlock) | — |
